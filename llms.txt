@@ -9,7 +9,7 @@ Ce fichier reprend en texte simple le contenu public de https://enzocerejo.fr. C
 - Situation : 1re année de BTS CIEL, en alternance chez SOPARCO SAS jusqu'en août 2028
 - Diplôme obtenu : Bac professionnel CIEL, mention Bien, 2026
 - Certificats : 3 certificats Cisco Networking Academy, CCNA module 1 en cours
-- Projet principal : Cyber, bot Discord en ligne sur cyberbot.fr
+- Projets en ligne : FeelEat, application de musculation et nutrition (feeleat.pro), Vitrine du Perche, sites pour les professionnels (vitrineduperche.fr). Aussi : Cyber, bot Discord
 - Langues : Français natif, anglais B1
 - Localisation : Sablons-sur-Huisne, Orne (61), à 10 km de Nogent-le-Rotrou
 - Recherche : Une alternance en licence, licence pro ou bachelor, cybersécurité et réseaux, rentrée de septembre 2028, après le BTS
@@ -62,27 +62,52 @@ Avr. 2023. Stage, 1 semaine. Bellême.
 ## Compétences
 
 - Réseaux (pratiqué en TP) : Switchs et routeurs Cisco en ligne de commande (console, puis SSH) : VLAN, trunk, routage inter-VLAN, adressage IPv4 et sous-réseaux, diagnostic de connectivité. DNS, tunnel Cloudflare. Outils : Cisco IOS, Packet Tracer, VLAN, SSH, DNS. Vu dans : Routage inter-VLAN sur équipements Cisco ; Mini Batak Pro, infrastructure réseau segmentée ; Communication entre deux réseaux IP.
-- Cybersécurité (bases en TP) : Pare-feu IPFire à plusieurs zones (LAN, Wi-Fi, DMZ, WAN), règles limitées aux flux nécessaires, analyse des blocages dans les journaux. Le domaine dans lequel je veux me spécialiser. Outils : IPFire, DMZ, Filtrage, RGPD. Vu dans : Mini Batak Pro, infrastructure réseau segmentée ; Pare-feu IPFire : WAN, LAN et DMZ ; Cyber, bot Discord avec panel web.
-- Systèmes (pratiqué en TP) : Windows Server : domaine Active Directory, utilisateurs, GPO, DHCP. Linux Debian : DHCP, administration en SSH, Node-RED et broker MQTT Mosquitto. Outils : Windows Server, Active Directory, Debian, DHCP, MQTT. Vu dans : Serveurs Windows et Linux : Active Directory et DHCP ; Mini Batak Pro, infrastructure réseau segmentée.
-- Virtualisation (pratiqué en TP) : Machines virtuelles sous Proxmox : pare-feu, serveur et postes de test, raccordés aux bons VLAN. Outils : Proxmox. Vu dans : Mini Batak Pro, infrastructure réseau segmentée ; Homelab personnel sous Proxmox.
+- Cybersécurité (bases en TP) : Pare-feu IPFire à plusieurs zones (LAN, Wi-Fi, DMZ, WAN), règles limitées aux flux nécessaires, analyse des blocages dans les journaux. Le domaine dans lequel je veux me spécialiser. Outils : IPFire, DMZ, Filtrage, RGPD. Vu dans : Mini Batak Pro, infrastructure réseau segmentée ; Pare-feu IPFire : WAN, LAN et DMZ.
+- Systèmes (pratiqué en TP) : Windows Server : domaine Active Directory, utilisateurs, GPO, DHCP. Linux Debian : DHCP, administration en SSH, Node-RED et broker MQTT Mosquitto. Outils : Windows Server, Active Directory, Debian, DHCP, MQTT. Vu dans : Sully26, le système d'information d'une entreprise fictive ; Serveurs Windows et Linux : Active Directory et DHCP ; Mini Batak Pro, infrastructure réseau segmentée.
+- Virtualisation (pratiqué en TP) : Machines virtuelles sous Proxmox : pare-feu, serveur et postes de test, raccordés aux bons VLAN. Outils : Proxmox. Vu dans : Sully26, le système d'information d'une entreprise fictive ; Mini Batak Pro, infrastructure réseau segmentée ; Homelab personnel sous Proxmox.
 - Support informatique (pratiqué en entreprise) : Assistance aux utilisateurs, installation et configuration de postes Windows, automatisation avec PowerShell et Winget, réparation de PC. Outils : Windows, PowerShell, Winget. Vu dans : Préparation et automatisation de postes Windows.
 - Électronique et programmation (bases) : Lecture de schémas, brasage en milieu industriel, algorithmique, C/C++ sur Arduino. Outils : C/C++, Arduino, Brasage.
+- Conduite de projet avec l'IA (pratiqué en projets personnels) : Définir le besoin, prioriser, tester chaque version, faire auditer la sécurité et décider quoi corriger. L'IA écrit le code de mes applications ; l'infrastructure, les choix et les vérifications sont de mon ressort. Outils : Claude, Gemini, GitHub. Vu dans : FeelEat, musculation et nutrition assistées par IA ; Vitrine du Perche, sites internet pour les professionnels.
 
 ## Projets
 
-### [Cyber, bot Discord avec panel web](https://enzocerejo.fr/projets/#cyber)
+### [FeelEat, musculation et nutrition assistées par IA](https://enzocerejo.fr/projets/#feeleat)
 
-Projet personnel, en ligne, Octobre 2026. Bot Discord gratuit, avec son panel et son site. J'ai mené le projet et mis en place toute l'infrastructure ; le code a été écrit avec l'IA Claude.
+Projet personnel, en ligne, Depuis décembre 2026. Une application web gratuite pour suivre ses séances et ses repas. L'IA estime les macros d'un plat à partir d'une photo et compose des séances sur mesure.
 
-- Définir les besoins, prioriser les versions et tester chaque livraison sur mes serveurs
-- Configurer l'infrastructure : nom de domaine (OVH), DNS et sécurité (Cloudflare), GitHub, portail développeur Discord, hébergeur
-- Faire réaliser avec l'IA six audits de sécurité, dont un test d'intrusion de mes propres services, et décider quoi corriger
-- Documenter tout le projet, étape par étape
-- 20 à 61 commandes, en français et en anglais, du 25 au 30 octobre 2026
-- 6 audits de sécurité menés avec l'IA, plus de 50 points corrigés
-- 0 faille critique ou élevée au dernier audit
-- 0 port ouvert sur ma box : le panel passe par un tunnel Cloudflare
-- Outils : Node.js, discord.js, Express, SQLite, Cloudflare, OVH, GitHub Pages, Git
+- Analyse d'un repas par photo ou par description, avec l'IA Gemini
+- Séances guidées avec surcharge progressive, temps de repos conseillé et suivi des charges
+- Scan de codes-barres relié à la base Open Food Facts
+- Classement de force selon la formule DOTS et duels en direct entre amis
+- Fonctionnement hors ligne, puis synchronisation avec Supabase
+- Mise en ligne automatique, bloquée si un test ou un contrôle de sécurité échoue
+- Problème résolu : Les fonctions IA étaient indisponibles. Quatre causes se cachaient l'une derrière l'autre : session expirée, droits manquants dans la base, mauvais routage vers le modèle, puis crédits de l'API épuisés.
+- Résultat : Application en ligne, réservée aux 18 ans et plus. Le code est écrit avec l'IA.
+- Site : https://feeleat.pro
+- Outils : JavaScript, Supabase, PostgreSQL, Gemini, GitHub Actions, Playwright
+
+### [Vitrine du Perche, sites internet pour les professionnels](https://enzocerejo.fr/projets/#vitrine-du-perche)
+
+Ma micro-entreprise, Depuis novembre 2026. Je crée des sites internet et des fiches Google pour les artisans, commerces, restaurants et gîtes, depuis le Perche.
+
+- Site de l'activité, avec quatre exemples à essayer : artisan, commerce, restaurant et gîte
+- Offres, conditions de vente, mentions légales et politique de confidentialité
+- Espace client relié à Supabase
+- Mise en ligne automatique après des tests de sécurité
+- Résultat : Site en ligne. Le code est écrit avec l'IA Claude ; je m'occupe de l'offre, des échanges et des choix.
+- Site : https://vitrineduperche.fr
+- Outils : HTML, CSS, JavaScript, Supabase, GitHub Actions
+
+### [Sully26, le système d'information d'une entreprise fictive](https://enzocerejo.fr/projets/#sully26)
+
+Projet de BTS CIEL, en cours, Depuis novembre 2026. Construire, TP après TP, tout le système d'information d'une entreprise fictive : annuaire, stockage, web, pare-feu et téléphonie.
+
+- Fait : machines virtuelles Windows Server 2022 et Windows 10 créées sous Proxmox, serveur installé
+- En cours : domaine Active Directory, avec DNS, unités d'organisation, comptes et poste client
+- À venir : stockage TrueNAS, serveur FTP et web sécurisé, pare-feu IPFire, téléphonie FreePBX
+- Chaque étape est documentée avec ses captures ; l'IA m'aide à mettre en forme les comptes rendus
+- Problème résolu : L'installation de Windows Server ne voyait aucun disque : le contrôleur VirtIO SCSI n'est pas pris en charge d'origine. J'ai chargé son pilote depuis l'image VirtIO.
+- Outils : Proxmox, Windows Server 2022, Active Directory, DNS
 
 ### [Mini Batak Pro, infrastructure réseau segmentée](https://enzocerejo.fr/projets/#mini-batak-pro)
 
@@ -108,11 +133,11 @@ TP de BTS CIEL, 2026. Un réseau segmenté en deux VLAN sur un switch Cisco 2960
 
 ### [Homelab personnel sous Proxmox](https://enzocerejo.fr/projets/#homelab)
 
-Projet personnel, en préparation, 2026. Un mini PC à la maison pour reprendre les TP dans un environnement de test et héberger mon bot Cyber.
+Projet personnel, en préparation, 2026. Un mini PC à la maison pour reprendre les TP dans un environnement de test et héberger mes projets.
 
 - Machines Linux, Windows et Kali Linux pour reprendre les TP réseau
 - Approfondir DHCP, DNS, les pare-feu et la sécurisation d'un serveur
-- Héberger Cyber dans un conteneur Docker, sans port exposé, derrière le tunnel Cloudflare
+- Héberger mes projets dans des conteneurs Docker, sans port exposé, derrière un tunnel Cloudflare
 - Outils : Proxmox, Linux, Kali, Docker
 
 ### [Pare-feu IPFire : WAN, LAN et DMZ](https://enzocerejo.fr/projets/#ipfire)
@@ -149,6 +174,41 @@ Stage chez SVFI Informatique, Nov. 2024 – avr. 2025. Préparer des postes pour
 - Suppression d'applications inutiles et configuration professionnelle
 - Outils : PowerShell, Winget, Windows 10
 
+### [Cyber, bot Discord](https://enzocerejo.fr/projets/#cyber)
+
+Projet personnel, en ligne, Depuis octobre 2026. Un bot Discord gratuit : modération, tickets, niveaux et sondages. J'ai mené le projet et mis en place l'infrastructure ; le code est écrit avec l'IA Claude.
+
+- Site : https://cyberbot.fr
+- Outils : Discord, Cloudflare, SQLite
+
+## Créer avec l'IA
+
+J'ai une idée, et elle prend vie.
+Ce que j'aime avec l'IA, c'est créer. Je pars d'une idée, je la décris en français, et elle devient une application que tout le monde peut ouvrir. Pour moi, c'est un outil magique.
+La magie ne fait pas tout. C'est moi qui choisis ce qui mérite d'exister, qui teste chaque version et qui décide quoi corriger.
+
+## Questions et réponses
+
+### Que recherche Enzo ?
+
+Une alternance en licence, licence professionnelle ou bachelor en cybersécurité et réseaux, à partir de septembre 2028, après son BTS CIEL.
+
+### A-t-il une expérience en entreprise ?
+
+Oui. Il est technicien informatique en alternance chez SOPARCO SAS jusqu'en août 2028. Avant cela, il a fait des stages chez SVFI Informatique, WI Informatique et Optymum Electronic.
+
+### Quels diplômes et certificats a-t-il ?
+
+Un bac professionnel CIEL, mention Bien, obtenu en 2026, et trois certificats Cisco Networking Academy. Le premier module du CCNA est en cours.
+
+### Quels projets a-t-il menés ?
+
+Deux projets créés avec l'IA sont en ligne : l'application FeelEat et le site Vitrine du Perche. En BTS, il construit Sully26, le système d'information d'une entreprise fictive. Au lycée, il a mené Mini Batak Pro, un réseau segmenté avec un pare-feu à quatre zones.
+
+### Écrit-il le code lui-même ?
+
+Pas celui de ses applications : il est écrit avec l'IA, et c'est dit sur chaque projet. Enzo définit le besoin, met en place l'infrastructure, teste et décide. Les configurations réseau, elles, sont faites en TP, en ligne de commande.
+
 ## À propos
 
 Je m'appelle Enzo et j'habite à Sablons-sur-Huisne, dans le Perche. Je suis curieux, compréhensif et posé : je cherche à comprendre avant d'agir.
@@ -161,7 +221,6 @@ Rugby : Sixième saison au RCPN, le club de Nogent-le-Rotrou, au poste de centre
 - [CV en PDF](https://enzocerejo.fr/CV_Enzo_Cerejo.pdf)
 - [Projets détaillés](https://enzocerejo.fr/projets/)
 - [Documentation du projet Cyber](https://enzocerejo.fr/cyberbot/)
-- [Site du bot Cyber](https://cyberbot.fr)
 - [LinkedIn](https://www.linkedin.com/in/enzocerejo/)
 - [GitHub](https://github.com/enzocerejo)
 - [Formulaire de contact](https://enzocerejo.fr/#contact)

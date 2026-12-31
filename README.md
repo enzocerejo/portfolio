@@ -65,6 +65,10 @@ Le nom de domaine (acheté chez OVH) renvoie vers GitHub Pages. GitHub envoie la
 
 Le même fait (une date, un diplôme, un projet) apparaît sur la page française, la page anglaise, le CV, `llms.txt` et dans les données lues par les moteurs. Il est écrit une seule fois dans `outils/contenu.py`, et le script le recopie partout : `python3 outils/generer.py`, puis `node outils/imprimer.js`.
 
+## Les animations de l'accueil
+
+Le portrait est fait de milliers de points dessinés par `assets/scripts/scene.js`, sans bibliothèque extérieure. En descendant dans la page, les points changent de forme : une forme par projet, choisie dans `VITRINES` (`outils/contenu.py`) et dessinée dans `scene.js`. Un nouveau projet mis en avant a besoin de sa forme dans les deux fichiers. Un bouton met tout en pause, et la page reste complète sans animation : c'est ce texte que lisent les IA.
+
 ## Règles pour la suite
 
 - Un nouveau fichier va dans le dossier qui correspond à son utilité, jamais à la racine.

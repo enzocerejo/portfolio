@@ -39,7 +39,7 @@ class Page:
         """Texte dans la langue de la page, échappé pour le HTML."""
         x = self.brut(v[0] if len(v) == 1 else v)
         if self.langue == "fr":     # espaces insécables devant la ponctuation double
-            x = re.sub(r" (?=[:;?!»])|(?<=«) ", "\u00a0", x)
+            x = re.sub(r" (?=[:;?!»])|(?<=«) ", "\u00a0", x).replace("-t-il", "\u2011t\u2011il")
         return escape(x, quote=False)
 
     def lien(self, nom, ancre=""):
@@ -68,7 +68,7 @@ def schema(p, nom, legende):
         svg = re.sub(r"(<text[^>]*>)([^<]*)(</text>)",
                      lambda m: m[1] + escape(C.SCHEMAS_EN.get(m[2].replace("&gt;", ">"), m[2].replace("&gt;", ">")), quote=False) + m[3], svg)
     svg = re.sub(r">\s+<", "><", svg)
-    large = " large" if nom in ("mini-batak-pro", "cyber-architecture") else ""
+    large = " large" if nom in ("mini-batak-pro",) else ""
     leg = p.t(legende)
     return (f'<figure class="schema{large}"><div class="defile" tabindex="0" role="region" aria-label="{attr(p.t("Schéma, défilable", "Diagram, scrollable"))}">'
             f'{svg}</div><figcaption>{leg}</figcaption></figure>')
@@ -111,15 +111,19 @@ def donnees(p):
     if p.nom == "accueil":
         g = [{"@type": "ProfilePage", "@id": url, "url": url, "name": titre_page(p), "inLanguage": p.langue, "dateModified": C.MAJ, "mainEntity": moi},
              personne(p),
+             {"@type": "ItemList", "@id": f"{url}#projets", "name": b(("Projets d'Enzo Cerejo", "Projects by Enzo Cerejo")), "numberOfItems": len(C.VITRINES),
+              "itemListElement": [{"@type": "ListItem", "position": n, "name": b(nom), "description": b(next(x for x in C.PROJETS if x["id"] == i)["court"]),
+                                   "url": f"{S}/{ADRESSES['projets'][p.i]}#{i}"} for n, (i, nom, _) in enumerate(C.VITRINES, 1)]},
              {"@type": "WebSite", "@id": f"{S}/#site", "url": f"{S}/", "name": "Enzo Cerejo", "inLanguage": ["fr", "en"], "publisher": moi}]
     elif p.nom == "projets":
         items = []
         for n, x in enumerate(C.PROJETS, 1):
-            o = {"@type": "SoftwareApplication" if x["id"] == "cyber" else "CreativeWork", "name": b(x["nom"]), "url": f"{url}#{x['id']}",
+            o = {"@type": "SoftwareApplication" if x["id"] in ("feeleat", "cyber") else "WebSite" if x["id"] == "vitrine-du-perche" else "CreativeWork", "name": b(x["nom"]), "url": f"{url}#{x['id']}",
                  "description": b(x["court"]), "dateCreated": x["date"], "creator": moi, "keywords": outils_txt(p, x["outils"])}
-            if x["id"] == "cyber":
-                o.update(applicationCategory="CommunicationApplication", operatingSystem="Discord", sameAs="https://cyberbot.fr",
-                         offers={"@type": "Offer", "price": "0", "priceCurrency": "EUR"})
+            if x["id"] == "feeleat":
+                o.update(applicationCategory="HealthApplication", operatingSystem="Web", offers={"@type": "Offer", "price": "0", "priceCurrency": "EUR"})
+            if "lien" in x:
+                o["sameAs"] = x["lien"][0]
             items.append({"@type": "ListItem", "position": n, "item": o})
         g = [{"@type": "CollectionPage", "@id": url, "url": url, "name": titre_page(p), "inLanguage": p.langue, "dateModified": C.MAJ, "author": moi,
               "mainEntity": {"@type": "ItemList", "numberOfItems": len(items), "itemListElement": items}}, personne(p)]
@@ -138,8 +142,8 @@ def titre_page(p):
 def description(p):
     return p.brut({"accueil": ("Enzo Cerejo, étudiant en BTS CIEL et technicien informatique en alternance chez SOPARCO. Recherche une alternance en licence ou bachelor cybersécurité et réseaux, septembre 2028.",
                                "Enzo Cerejo, BTS CIEL student and work-study IT technician at SOPARCO, France. Looking for a work-study bachelor's place in cybersecurity and networks, September 2028."),
-                   "projets": ("Les projets d'Enzo Cerejo : bot Discord Cyber, infrastructure segmentée Mini Batak Pro, VLAN Cisco, pare-feu IPFire, Active Directory, automatisation de postes.",
-                               "Projects by Enzo Cerejo: Cyber Discord bot, Mini Batak Pro segmented infrastructure, Cisco VLANs, IPFire firewall, Active Directory, workstation automation."),
+                   "projets": ("Les projets d'Enzo Cerejo : application FeelEat, Vitrine du Perche, Sully26, infrastructure segmentée Mini Batak Pro, VLAN Cisco, pare-feu IPFire, Active Directory.",
+                               "Projects by Enzo Cerejo: FeelEat app, Vitrine du Perche, Sully26, Mini Batak Pro segmented infrastructure, Cisco VLANs, IPFire firewall, Active Directory."),
                    "legal": ("Mentions légales et politique de confidentialité du portfolio d'Enzo Cerejo.", "Legal notice and privacy policy of Enzo Cerejo's portfolio.")}[p.nom])
 
 
@@ -166,7 +170,7 @@ def gabarit(p, corps):
 <title>{escape(titre_page(p))}</title>
 <meta name="description" content="{attr(description(p))}">
 <meta name="author" content="Enzo Cerejo">
-<meta name="theme-color" content="#1747c9">
+<meta name="theme-color" content="#1a35f0">
 <meta name="google-site-verification" content="OSxyYnE3pxdV9nDoU6mfdPHL1msxPLLUZfJdrbmUrnE">
 <link rel="canonical" href="{url}">
 <link rel="alternate" hreflang="fr" href="{fr}">
@@ -178,7 +182,7 @@ def gabarit(p, corps):
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{attr(titre_page(p))}">
 <meta property="og:description" content="{attr(description(p))}">
-<meta property="og:image" content="{S}/assets/partage/apercu-reseaux-sociaux.png?v=5">
+<meta property="og:image" content="{S}/assets/partage/apercu-reseaux-sociaux.png?v=6">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{p.t('Enzo Cerejo, BTS CIEL en alternance, réseaux et cybersécurité', 'Enzo Cerejo, work-study BTS CIEL student, networks and cybersecurity')}">
@@ -187,8 +191,9 @@ def gabarit(p, corps):
 <link rel="apple-touch-icon" href="{b}assets/images/apple-touch-icon.png">
 <link rel="stylesheet" href="{b}assets/style/site.css">
 {donnees(p)}<script src="{b}assets/scripts/site.js" defer></script>
+{f'<script src="{b}assets/scripts/scene.js" defer></script><script src="{b}assets/scripts/accueil.js" defer></script>' if p.nom == "accueil" else ""}
 </head>
-<body>
+<body class="page-{p.nom}">
 <a class="saut" href="#contenu">{p.t('Aller au contenu', 'Skip to content')}</a>
 <header class="tete"><div class="cadre">
 <a class="marque" href="{p.lien('accueil') if p.nom != 'accueil' else './'}">Enzo Cerejo</a>
@@ -210,22 +215,46 @@ def gabarit(p, corps):
 def accueil(p):
     b, t = p.base, p.t
     r = C.RECHERCHE
-    corps = f"""<div class="ouverture"><div class="cadre">
-<div class="identite">
-<h1>Enzo Cerejo</h1>
-<p class="accroche">{t(C.ACCROCHE)}</p>
-<p>{t(C.OBJECTIF)}</p>
-<p class="actions"><a class="bouton plein" href="{b}{C.CV}">{t('Télécharger mon CV', 'Download my CV (in French)')}</a> <a class="bouton" href="#contact">{t('Me contacter', 'Contact me')}</a></p>
-</div>
+    px = {x["id"]: x for x in C.PROJETS}
+    corps = f"""<div class="monde" data-pause="Pause" data-reprendre="{attr(t('Animer', 'Animate'))}" data-objet="{attr(t(', animations de la page', ', page animations'))}">
+<div class="hero" data-forme="portrait"><div class="cadre">
+<h1><span>Enzo</span> <span>Cerejo</span></h1>
 <img class="portrait" src="{b}assets/images/portrait-enzo-cerejo.webp" width="640" height="640" alt="{t("Portrait d'Enzo Cerejo", 'Portrait of Enzo Cerejo')}" fetchpriority="high">
+<div class="intro"><p class="accroche">{t(C.ACCROCHE)}</p>
+<p class="actions"><a class="bouton plein" href="{b}{C.CV}">{t('Télécharger mon CV', 'Download my CV (in French)')}</a> <a class="bouton" href="#contact">{t('Me contacter', 'Contact me')}</a></p></div>
+<section class="recherche" aria-labelledby="t-recherche"><h2 id="t-recherche">{t('Ce que je recherche', 'What I am looking for')}</h2>
+<p>{t(r['quoi'])}. {t(r['domaine'])}. {t(r['quand'])}.</p></section>
 </div></div>
-<section class="recherche" aria-labelledby="t-recherche"><div class="cadre">
-<h2 id="t-recherche">{t('Ce que je recherche', 'What I am looking for')}</h2>
-<dl>
-<div><dt>{t('Contrat et diplôme', 'Contract and degree')}</dt><dd>{t(r['quoi'])}</dd></div>
-<div><dt>{t('Domaine', 'Field')}</dt><dd>{t(r['domaine'])}</dd></div>
-<div><dt>{t('Date', 'Date')}</dt><dd>{t(r['quand'])}</dd></div>
-</dl>
+<section id="projets" class="vitrines" aria-labelledby="t-projets"><h2 id="t-projets" class="cache">{t('Projets', 'Projects')}</h2>
+<article class="panneau" id="idees" data-forme="idee" data-cote="gauche"><div class="cadre"><div class="texte-panneau">
+<h3>{t(C.IDEES['titre'])}</h3><p class="phrase">{t(C.IDEES['phrase'])}</p>{"".join(f"<p>{t(x)}</p>" for x in C.IDEES['txt'])}
+</div></div></article>
+"""
+    for n, (ident, nom, phrase) in enumerate(C.VITRINES, 1):
+        x = px[ident]
+        site = x.get("lien")
+        voir = f'<a class="bouton plein" href="{site[0]}" rel="noopener">{t("Ouvrir " + site[1], "Open " + site[1])}</a> ' if site else ""
+        corps += f"""<article class="panneau" id="accueil-{ident}" data-forme="{ident}" data-cote="{'droite' if n % 2 else 'gauche'}"><div class="cadre"><div class="texte-panneau">
+<h3>{t(nom)}</h3><p class="phrase">{t(phrase)}</p><p>{t(x['court'])}</p>
+<p class="outils">{t(x['cadre'])}. {escape(outils_txt(p, x['outils']))}</p>
+<p class="actions">{voir}<a class="bouton" href="{p.lien('projets', '#' + ident)}">{t('Lire le détail', 'Read more')}<span class="cache"> {t('sur ' + nom[0], 'about ' + nom[1])}</span></a></p>
+</div></div></article>
+"""
+    vus = [i for i, _, _ in C.VITRINES]
+    corps += f"""<article class="panneau" data-forme="reseau" data-cote="droite"><div class="cadre"><div class="texte-panneau">
+<h3>{t('Et aussi', 'And also')}</h3><p class="phrase">{t("Des réseaux, des serveurs et des essais.", "Networks, servers and experiments.")}</p>
+<ul class="index">"""
+    corps += "".join(f'<li{" id=cyberbot" if x["id"] == "cyber" else ""}><a href="{p.lien("projets", "#" + x["id"])}">{t(x["nom"])}</a><span>{t(x["cadre"])}</span></li>' for x in C.PROJETS if x["id"] not in vus)
+    corps += "</ul>\n</div></div></article>\n</section>\n</div>\n"
+
+    qs = "".join(f'<details name="ia" data-lit="{lit}"{" open" if n == 0 else ""}><summary>{t(q)}</summary><p>{t(rep)}</p></details>' for n, (q, rep, lit) in enumerate(C.QUESTIONS))
+    corps += f"""<section id="ia" aria-labelledby="t-ia"><div class="cadre">
+<h2 id="t-ia">{t("Ce qu'une IA lit de moi", 'What an AI reads about me')}</h2>
+<p class="accroche">{t("Un assistant IA ne voit pas les animations. Il lit le texte et les données structurées de la page. Les voici, avec les réponses qu'il doit y trouver.", "An AI assistant does not see the animations. It reads the text and the structured data behind the page. Here they are, with the answers it should find.")}</p>
+<div class="lecture" data-titre="{attr(t('Extrait des données de cette page', "Extract from this page's data"))}"><div class="questions">{qs}</div></div>
+<div class="essai"><h3>{t('Essayez avec votre assistant IA', 'Try it with your own AI assistant')}</h3>
+<p id="consigne">{t(C.CONSIGNE)}</p>
+<p class="actions"><button class="bouton plein" type="button" hidden data-copie="{attr(t('Consigne copiée', 'Prompt copied'))}" data-echec="{attr(t('Copie impossible, sélectionnez le texte', 'Copy failed, select the text'))}">{t('Copier la consigne', 'Copy the prompt')}</button> <a class="bouton" href="{S}/llms.txt">{t('Voir mon profil en texte simple', 'See my plain-text profile (in French)')}</a></p></div>
 </div></section>
 """
     ess = '<dl class="fiche">' + "".join(f"<div><dt>{t(k)}</dt><dd>{t(v)}</dd></div>" for k, v in C.ESSENTIEL) + "</dl>"
@@ -237,30 +266,6 @@ def accueil(p):
         exp += (f'<article class="ligne"><p class="quand">{t(e["quand"])}<span>{t(e["type"])}</span></p><div>'
                 f'<h3>{t(e["poste"])}</h3><p class="org">{org}, {t(e["detail"])}</p>{liste(p, e["points"])}</div></article>\n')
     corps += section("parcours", t("Expérience", "Experience"), exp)
-
-    px = {x["id"]: x for x in C.PROJETS}
-    quand = lambda x: t(x["quand"]).lower() if p.langue == "fr" else t(x["quand"])
-    cy, mb = px["cyber"], px["mini-batak-pro"]
-    pj = f"""<article class="phare" id="cyberbot">
-<div><p class="cadre-projet">{t(cy['cadre'])}, {quand(cy)}</p><h3>{t(cy['nom'])}</h3><p>{t(cy['court'])}</p>
-{liste(p, [C.CYBER['place'][0][1], (C.CYBER['chiffres'][1][0][0] + ' ' + C.CYBER['chiffres'][1][1][0], C.CYBER['chiffres'][1][0][1].replace('audits', '') + C.CYBER['chiffres'][1][1][1])])}
-<p class="outils">{escape(outils_txt(p, cy['outils']))}</p>
-<p class="actions"><a class="bouton plein" href="{p.lien('projets', '#cyber')}">{t('Lire le projet Cyber', 'Read about Cyber')}</a> <a class="bouton" href="https://cyberbot.fr" rel="noopener">{t('Voir cyberbot.fr', 'Visit cyberbot.fr')}</a></p></div>
-<div class="captures"><img src="{b}assets/images/cyberbot-site-accueil.webp" width="1000" height="625" loading="lazy" alt="{t("Page d'accueil du site cyberbot.fr", 'Home page of cyberbot.fr')}">
-<img src="{b}assets/images/cyberbot-panel-apercu.webp" width="1000" height="625" loading="lazy" alt="{t("Panel d'administration de Cyber", 'Cyber admin panel')}"></div>
-</article>
-<article class="phare vertical">
-<div><p class="cadre-projet">{t(mb['cadre'])}, {quand(mb)}</p><h3>{t(mb['nom'])}</h3><p>{t(mb['court'])}</p><p>{t(mb['probleme'])}</p>
-<p class="outils">{escape(outils_txt(p, mb['outils']))}</p>
-<p class="actions"><a class="bouton" href="{p.lien('projets', '#mini-batak-pro')}">{t('Lire le projet Mini Batak Pro', 'Read about Mini Batak Pro')}</a></p></div>
-{schema(p, 'mini-batak-pro', mb['schema'])}
-</article>
-<h3 class="autres">{t('Autres travaux', 'Other work')}</h3>
-<ul class="index">"""
-    for x in C.PROJETS:
-        if x["id"] not in ("cyber", "mini-batak-pro"):
-            pj += f'<li><a href="{p.lien("projets", "#" + x["id"])}">{t(x["nom"])}</a><span>{t(x["cadre"])}</span></li>'
-    corps += section("projets", t("Projets", "Projects"), pj + "</ul>", "teinte")
 
     lignes = ""
     for c in C.COMPETENCES:
@@ -321,33 +326,26 @@ def formulaire(p):
 def projets(p):
     t, b = p.t, p.base
     corps = f"""<div class="entete"><div class="cadre"><h1>{t('Projets', 'Projects')}</h1>
-<p class="accroche">{t("Un projet personnel en ligne, un projet de terminale mené jusqu'au bout, des TP et un stage. Pour chacun : le cadre, ce que j'ai fait et les outils utilisés.", "One live personal project, one completed final-year project, labs and a placement. For each: the context, what I did and the tools used.")}</p>
+<p class="accroche">{t("Des projets en ligne créés avec l'IA, un projet de terminale mené jusqu'au bout, des TP et un stage. Pour chacun : le cadre, ce que j'ai fait et les outils utilisés.", "Live projects created with AI, one completed final-year project, labs and a placement. For each: the context, what I did and the tools used.")}</p>
 <ol class="index">"""
     corps += "".join(f'<li><a href="#{x["id"]}">{t(x["nom"])}</a><span>{t(x["cadre"])}</span></li>' for x in C.PROJETS) + "</ol></div></div>\n"
     for n, x in enumerate(C.PROJETS):
         tete = (f'<article class="projet{" teinte" if n % 2 == 0 else ""}" id="{x["id"]}"><div class="cadre colonnes"><header><h2>{t(x["nom"])}</h2>'
                 f'<dl><div><dt>{t("Cadre", "Context")}</dt><dd>{t(x["cadre"])}</dd></div><div><dt>{t("Période", "Period")}</dt><dd>{t(x["quand"])}</dd></div>'
                 f'<div><dt>{t("Outils", "Tools")}</dt><dd>{escape(outils_txt(p, x["outils"]))}</dd></div></dl></header><div class="corps">')
-        if x["id"] == "cyber":
-            y = C.CYBER
-            m = f'<p class="accroche">{t(y["intro"])}</p>'
-            m += (f'<p class="actions"><a class="bouton plein" href="https://cyberbot.fr" rel="noopener">{t("Voir cyberbot.fr", "Visit cyberbot.fr")}</a> '
-                  f'<a class="bouton" href="{b}{p.brut(("cyberbot/", "cyberbot/en/"))}">{t("Lire la documentation", "Read the documentation")}</a> '
-                  f'<a class="bouton" href="https://github.com/enzocerejo/Cyberbot" rel="noopener">GitHub</a></p>')
-            m += f'<h3>{t("Mon rôle", "My role")}</h3><p>{t(y["role"])}</p>{liste(p, y["faits"])}'
-            m += '<dl class="chiffres">' + "".join(f"<div><dt>{t(k)}</dt><dd>{t(v)}</dd></div>" for k, v in y["chiffres"]) + "</dl>"
-            m += f'<h3>{t("Ce que j\'ai mis en place", "What I set up")}</h3><dl class="fiche">' + "".join(f"<div><dt>{t(k)}</dt><dd>{t(v)}</dd></div>" for k, v in y["place"]) + "</dl>"
-            m += f'<h3>Architecture</h3>{schema(p, "cyber-architecture", y["schema"])}'
-            m += (f'<div class="deux"><figure><img src="{b}assets/images/cyberbot-panel-apercu.webp" width="1000" height="625" loading="lazy" alt="{t("Panel d\'administration de Cyber", "Cyber admin panel")}"><figcaption>{t("Le panel, en mode démonstration, sans donnée réelle.", "The panel, in demo mode, with no real data.")}</figcaption></figure>'
-                  f'<figure><img src="{b}assets/images/cyberbot-panel-modules.webp" width="1000" height="625" loading="lazy" alt="{t("Onglet des modules dans le panel", "Modules tab in the panel")}"><figcaption>{t("Chaque serveur active seulement les modules utiles.", "Each server only turns on the modules it needs.")}</figcaption></figure></div>')
-            m += f'<h3>{t("Ce que j\'ai appris", "What I learned")}</h3><p>{t(y["appris"])}</p>'
-        else:
-            m = f'<p class="accroche">{t(x["court"])}</p>'
+        m = f'<p class="accroche">{t(x["court"])}</p>'
+        if x["faits"]:
             m += f'<h3>{t(x.get("titre_faits", ("Ce que j\'ai fait", "What I did")))}</h3>{liste(p, x["faits"])}'
-            if "probleme" in x:
-                m += f'<h3>{t("Problème résolu", "Problem solved")}</h3><p>{t(x["probleme"])}</p>'
-            if "bilan" in x:
-                m += f'<h3>{t("Résultat", "Result")}</h3><p>{t(x["bilan"])}</p>'
+        if "probleme" in x:
+            m += f'<h3>{t("Problème résolu", "Problem solved")}</h3><p>{t(x["probleme"])}</p>'
+        if "bilan" in x:
+            m += f'<h3>{t("Résultat", "Result")}</h3><p>{t(x["bilan"])}</p>'
+        if "lien" in x:
+            m += f'<p class="actions"><a class="bouton plein" href="{x["lien"][0]}" rel="noopener">{t("Ouvrir " + x["lien"][1], "Open " + x["lien"][1])}</a></p>'
+        if "image" in x:
+            img, l, h, leg = x["image"]
+            m += f'<figure class="capture"><img src="{b}assets/images/{img}" width="{l}" height="{h}" loading="lazy" alt="{attr(p.brut(leg))}"><figcaption>{t(leg)}</figcaption></figure>'
+        if "schema" in x:
             m += schema(p, x["id"], x["schema"])
         corps += tete + m + "</div></div></article>\n"
     return corps
@@ -380,16 +378,17 @@ def llms():
     L += ["", "## Projets", ""]
     for x in C.PROJETS:
         L += [f"### [{b(x['nom'])}]({S}/projets/#{x['id']})", "", f"{b(x['cadre'])}, {b(x['quand'])}. {b(x['court'])}", ""]
-        faits = C.CYBER["faits"] if x["id"] == "cyber" else x["faits"]
-        L += [f"- {b(f)}" for f in faits]
-        if x["id"] == "cyber":
-            L += [f"- {b(k)} {b(v)}" for k, v in C.CYBER["chiffres"]]
+        L += [f"- {b(f)}" for f in x["faits"]]
         L += [f"- Problème résolu : {b(x['probleme'])}"] if "probleme" in x else []
         L += [f"- Résultat : {b(x['bilan'])}"] if "bilan" in x else []
+        L += [f"- Site : {x['lien'][0]}"] if "lien" in x else []
         L += ["- Outils : " + ", ".join(b(o) for o in x["outils"]), ""]
+    L += ["## " + b(C.IDEES["titre"]), "", b(C.IDEES["phrase"])] + [b(x) for x in C.IDEES["txt"]] + ["", "## Questions et réponses", ""]
+    for q, rep, _ in C.QUESTIONS:
+        L += [f"### {b(q)}", "", b(rep), ""]
     L += ["## À propos", ""] + [b(x) for x in C.PROPOS] + [f"{b(k)} : {b(v)}" for k, v in C.LOISIRS]
     L += ["", "## Liens", "", f"- [CV en PDF]({S}/{C.CV})", f"- [Projets détaillés]({S}/projets/)", f"- [Documentation du projet Cyber]({S}/cyberbot/)",
-          "- [Site du bot Cyber](https://cyberbot.fr)", f"- [LinkedIn]({C.LINKEDIN})", f"- [GitHub]({C.GITHUB})", f"- [Formulaire de contact]({S}/#contact)", ""]
+          f"- [LinkedIn]({C.LINKEDIN})", f"- [GitHub]({C.GITHUB})", f"- [Formulaire de contact]({S}/#contact)", ""]
     return "\n".join(L)
 
 
@@ -424,8 +423,9 @@ def cv():
     px = {x["id"]: x for x in C.PROJETS}
     exp = "".join(entree(t(e["poste"]), t(e["quand"]), f'{e["org"]}, {t(e["detail"])}. {t(e["type"])}.', e["points"]) for e in C.EXPERIENCES)
     fo = "".join(entree(t(f["nom"]), t(f["quand"]), f'{t(f["org"])}. {t(f["etat"])}.' + (" 14,5/20 au dernier semestre." if "Bac" in t(f["nom"]) else "")) for f in C.FORMATIONS)
-    cy, mb = px["cyber"], px["mini-batak-pro"]
-    pr = entree(t(cy["nom"]) + ", cyberbot.fr", t(cy["quand"]), t(cy["cadre"]) + ". Porteur du projet et responsable de l'infrastructure, code écrit avec l'IA Claude.", C.CV_CYBER)
+    fe, vi, mb = px["feeleat"], px["vitrine-du-perche"], px["mini-batak-pro"]
+    pr = entree(t(fe["nom"]) + ", feeleat.pro", t(fe["quand"]), t(fe["cadre"]) + ". Porteur du projet, code écrit avec l'IA.", C.CV_FEELEAT)
+    pr += entree(t(vi["nom"]) + ", vitrineduperche.fr", t(vi["quand"]), t(vi["cadre"]) + ". Code écrit avec l'IA Claude.", C.CV_VITRINE)
     pr += entree(t(mb["nom"]), t(mb["quand"]), t(mb["cadre"]) + ".", C.CV_BATAK)
     co = "<ul>" + "".join(f"<li><b>{t(c['nom'])}</b> : {t(x)}</li>" for c, x in zip(C.COMPETENCES, C.CV_COMPETENCES)) + "</ul>"
     ce = "<ul>" + "".join(f"<li>{t(c['nom'])}, {c['org']}, {c['date'][:4]}</li>" for c in C.CERTIFICATS) + "".join(f"<li>{t(k)} : {t(v)[0].lower() + t(v)[1:]}</li>" for k, v in C.AUTRES_CERTIFS) + "</ul>"
@@ -442,9 +442,9 @@ def cv():
 
 
 def partage():
-    return """<!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="../assets/style/site.css"><link rel="stylesheet" href="partage.css"></head><body>
-<div class="haut"><div><h1>Enzo<br>Cerejo</h1><p>BTS CIEL en alternance, informatique et réseaux</p></div><img src="../assets/images/portrait-enzo-cerejo.webp" alt=""></div>
-<div class="bas"><b>Réseaux, systèmes et cybersécurité</b><span>enzocerejo.fr</span></div></body></html>"""
+    return """<!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="../assets/style/site.css"><link rel="stylesheet" href="partage.css"><script src="../assets/scripts/scene.js" defer></script></head><body>
+<div class="monde"><div class="hero" data-forme="portrait"><div class="cadre"><h1><span>Enzo</span> <span>Cerejo</span></h1><img class="portrait" src="../assets/images/portrait-enzo-cerejo.webp" alt="">
+<div class="intro"><p>BTS CIEL en alternance.<br>Réseaux, cybersécurité, projets avec l'IA.</p><p><b>enzocerejo.fr</b></p></div></div></div><div data-forme="reseau"></div></div></body></html>"""
 
 
 if __name__ == "__main__":

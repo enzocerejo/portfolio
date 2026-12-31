@@ -32,7 +32,7 @@ ESSENTIEL = [
     (("Situation", "Current position"), ("1re année de BTS CIEL, en alternance chez SOPARCO SAS jusqu'en août 2028", "First year of the BTS CIEL, work-study at SOPARCO SAS until August 2028")),
     (("Diplôme obtenu", "Diploma earned"), ("Bac professionnel CIEL, mention Bien, 2026", "Vocational baccalaureate CIEL, with honours, 2026")),
     (("Certificats", "Certificates"), ("3 certificats Cisco Networking Academy, CCNA module 1 en cours", "3 Cisco Networking Academy certificates, CCNA module 1 in progress")),
-    (("Projet principal", "Main project"), ("Cyber, bot Discord en ligne sur cyberbot.fr", "Cyber, a Discord bot live at cyberbot.fr")),
+    (("Projets en ligne", "Live projects"), ("FeelEat, application de musculation et nutrition (feeleat.pro), Vitrine du Perche, sites pour les professionnels (vitrineduperche.fr). Aussi : Cyber, bot Discord", "FeelEat, a strength training and nutrition app (feeleat.pro), Vitrine du Perche, websites for local businesses (vitrineduperche.fr). Also: Cyber, a Discord bot")),
     (("Langues", "Languages"), ("Français natif, anglais B1", "French (native), English B1")),
     (("Localisation", "Location"), ("Sablons-sur-Huisne, Orne (61), à 10 km de Nogent-le-Rotrou", "Sablons-sur-Huisne, Orne, France, 10 km from Nogent-le-Rotrou")),
 ]
@@ -110,15 +110,15 @@ COMPETENCES = [
     dict(nom=("Cybersécurité", "Cybersecurity"), niveau=("Bases en TP", "Basics, in labs"),
          txt=("Pare-feu IPFire à plusieurs zones (LAN, Wi-Fi, DMZ, WAN), règles limitées aux flux nécessaires, analyse des blocages dans les journaux. Le domaine dans lequel je veux me spécialiser.",
               "Multi-zone IPFire firewall (LAN, Wi-Fi, DMZ, WAN), rules limited to the required traffic, analysis of blocked traffic in the logs. The field I want to specialise in."),
-         outils=["IPFire", "DMZ", ("Filtrage", "Filtering"), ("RGPD", "GDPR")], preuves=["mini-batak-pro", "ipfire", "cyber"]),
+         outils=["IPFire", "DMZ", ("Filtrage", "Filtering"), ("RGPD", "GDPR")], preuves=["mini-batak-pro", "ipfire"]),
     dict(nom=("Systèmes", "Systems"), niveau=("Pratiqué en TP", "Practised in labs"),
          txt=("Windows Server : domaine Active Directory, utilisateurs, GPO, DHCP. Linux Debian : DHCP, administration en SSH, Node-RED et broker MQTT Mosquitto.",
               "Windows Server: Active Directory domain, users, GPOs, DHCP. Debian Linux: DHCP, administration over SSH, Node-RED and the Mosquitto MQTT broker."),
-         outils=["Windows Server", "Active Directory", "Debian", "DHCP", "MQTT"], preuves=["active-directory-dhcp", "mini-batak-pro"]),
+         outils=["Windows Server", "Active Directory", "Debian", "DHCP", "MQTT"], preuves=["sully26", "active-directory-dhcp", "mini-batak-pro"]),
     dict(nom=("Virtualisation", "Virtualisation"), niveau=("Pratiqué en TP", "Practised in labs"),
          txt=("Machines virtuelles sous Proxmox : pare-feu, serveur et postes de test, raccordés aux bons VLAN.",
               "Virtual machines on Proxmox: firewall, server and test machines, connected to the right VLANs."),
-         outils=["Proxmox"], preuves=["mini-batak-pro", "homelab"]),
+         outils=["Proxmox"], preuves=["sully26", "mini-batak-pro", "homelab"]),
     dict(nom=("Support informatique", "IT support"), niveau=("Pratiqué en entreprise", "Practised in the workplace"),
          txt=("Assistance aux utilisateurs, installation et configuration de postes Windows, automatisation avec PowerShell et Winget, réparation de PC.",
               "User support, installing and configuring Windows computers, automation with PowerShell and Winget, PC repair."),
@@ -127,16 +127,60 @@ COMPETENCES = [
          txt=("Lecture de schémas, brasage en milieu industriel, algorithmique, C/C++ sur Arduino.",
               "Reading schematics, industrial soldering, algorithms, C/C++ on Arduino."),
          outils=["C/C++", "Arduino", ("Brasage", "Soldering")], preuves=[]),
+    dict(nom=("Conduite de projet avec l'IA", "Leading projects with AI"), niveau=("Pratiqué en projets personnels", "Practised in personal projects"),
+         txt=("Définir le besoin, prioriser, tester chaque version, faire auditer la sécurité et décider quoi corriger. L'IA écrit le code de mes applications ; l'infrastructure, les choix et les vérifications sont de mon ressort.",
+              "Defining the need, prioritising, testing every version, having security audited and deciding what to fix. AI writes the code of my apps; the infrastructure, the choices and the checks are mine."),
+         outils=["Claude", "Gemini", "GitHub"], preuves=["feeleat", "vitrine-du-perche"]),
 ]
 
 # --- Projets --------------------------------------------------------------------
 # faits : ce qui a été fait ; bilan : résultat ou état du projet
 PROJETS = [
-    dict(id="cyber", nom=("Cyber, bot Discord avec panel web", "Cyber, a Discord bot with a web panel"),
-         cadre=("Projet personnel, en ligne", "Personal project, live"), quand=("Octobre 2026", "October 2026"), date="2026-10",
-         court=("Bot Discord gratuit, avec son panel et son site. J'ai mené le projet et mis en place toute l'infrastructure ; le code a été écrit avec l'IA Claude.",
-                "A free Discord bot with its own panel and website. I led the project and set up the whole infrastructure; the code was written with the AI Claude."),
-         outils=["Node.js", "discord.js", "Express", "SQLite", "Cloudflare", "OVH", "GitHub Pages", "Git"]),
+    dict(id="feeleat", nom=("FeelEat, musculation et nutrition assistées par IA", "FeelEat, AI-assisted strength training and nutrition"),
+         cadre=("Projet personnel, en ligne", "Personal project, live"), quand=("Depuis décembre 2026", "Since December 2026"), date="2026-12", lien=("https://feeleat.pro", "feeleat.pro"),
+         image=("feeleat-accueil.webp", 1000, 625, ("Page de connexion de FeelEat, sur ordinateur.", "FeelEat sign-in page, on a computer.")),
+         court=("Une application web gratuite pour suivre ses séances et ses repas. L'IA estime les macros d'un plat à partir d'une photo et compose des séances sur mesure.",
+                "A free web app to track workouts and meals. The AI estimates the macros of a dish from a photo and builds custom workouts."),
+         titre_faits=("Ce que fait l'application", "What the app does"),
+         faits=[
+             ("Analyse d'un repas par photo ou par description, avec l'IA Gemini", "Meal analysis from a photo or a description, with the Gemini AI"),
+             ("Séances guidées avec surcharge progressive, temps de repos conseillé et suivi des charges", "Guided workouts with progressive overload, suggested rest times and load tracking"),
+             ("Scan de codes-barres relié à la base Open Food Facts", "Barcode scanning connected to the Open Food Facts database"),
+             ("Classement de force selon la formule DOTS et duels en direct entre amis", "Strength ranking based on the DOTS formula and live duels between friends"),
+             ("Fonctionnement hors ligne, puis synchronisation avec Supabase", "Works offline, then syncs with Supabase"),
+             ("Mise en ligne automatique, bloquée si un test ou un contrôle de sécurité échoue", "Automatic deployment, blocked if a test or a security check fails"),
+         ],
+         probleme=("Les fonctions IA étaient indisponibles. Quatre causes se cachaient l'une derrière l'autre : session expirée, droits manquants dans la base, mauvais routage vers le modèle, puis crédits de l'API épuisés.",
+                   "The AI features were unavailable. Four causes were hiding behind one another: an expired session, missing database permissions, wrong routing to the model, then exhausted API credits."),
+         bilan=("Application en ligne, réservée aux 18 ans et plus. Le code est écrit avec l'IA.", "Live app, for people aged 18 and over. The code is written with AI."),
+         outils=["JavaScript", "Supabase", "PostgreSQL", "Gemini", "GitHub Actions", "Playwright"]),
+    dict(id="vitrine-du-perche", nom=("Vitrine du Perche, sites internet pour les professionnels", "Vitrine du Perche, websites for local businesses"),
+         cadre=("Ma micro-entreprise", "My sole-trader business"), quand=("Depuis novembre 2026", "Since November 2026"), date="2026-11", lien=("https://vitrineduperche.fr", "vitrineduperche.fr"),
+         image=("vitrine-du-perche-accueil.webp", 1000, 612, ("Page d'accueil de Vitrine du Perche. Les entreprises montrées en exemple sont imaginaires.", "Home page of Vitrine du Perche. The businesses shown as examples are fictitious.")),
+         court=("Je crée des sites internet et des fiches Google pour les artisans, commerces, restaurants et gîtes, depuis le Perche.",
+                "I create websites and Google business profiles for tradespeople, shops, restaurants and holiday lets, from the Perche region."),
+         faits=[
+             ("Site de l'activité, avec quatre exemples à essayer : artisan, commerce, restaurant et gîte", "The business website, with four examples to try: tradesperson, shop, restaurant and holiday let"),
+             ("Offres, conditions de vente, mentions légales et politique de confidentialité", "Services, terms of sale, legal notice and privacy policy"),
+             ("Espace client relié à Supabase", "Client area connected to Supabase"),
+             ("Mise en ligne automatique après des tests de sécurité", "Automatic deployment after security tests"),
+         ],
+         bilan=("Site en ligne. Le code est écrit avec l'IA Claude ; je m'occupe de l'offre, des échanges et des choix.", "Website live. The code is written with the AI Claude; I take care of the services, the conversations and the choices."),
+         outils=["HTML", "CSS", "JavaScript", "Supabase", "GitHub Actions"]),
+    dict(id="sully26", nom=("Sully26, le système d'information d'une entreprise fictive", "Sully26, the information system of a fictitious company"),
+         cadre=("Projet de BTS CIEL, en cours", "BTS CIEL project, in progress"), quand=("Depuis novembre 2026", "Since November 2026"), date="2026-11",
+         court=("Construire, TP après TP, tout le système d'information d'une entreprise fictive : annuaire, stockage, web, pare-feu et téléphonie.",
+                "Building, lab after lab, the whole information system of a fictitious company: directory, storage, web, firewall and telephony."),
+         titre_faits=("Où j'en suis", "Where I am"),
+         faits=[
+             ("Fait : machines virtuelles Windows Server 2022 et Windows 10 créées sous Proxmox, serveur installé", "Done: Windows Server 2022 and Windows 10 virtual machines created on Proxmox, server installed"),
+             ("En cours : domaine Active Directory, avec DNS, unités d'organisation, comptes et poste client", "In progress: Active Directory domain, with DNS, organisational units, accounts and a client machine"),
+             ("À venir : stockage TrueNAS, serveur FTP et web sécurisé, pare-feu IPFire, téléphonie FreePBX", "Coming up: TrueNAS storage, secure FTP and web server, IPFire firewall, FreePBX telephony"),
+             ("Chaque étape est documentée avec ses captures ; l'IA m'aide à mettre en forme les comptes rendus", "Every step is documented with screenshots; AI helps me lay out the reports"),
+         ],
+         probleme=("L'installation de Windows Server ne voyait aucun disque : le contrôleur VirtIO SCSI n'est pas pris en charge d'origine. J'ai chargé son pilote depuis l'image VirtIO.",
+                   "The Windows Server setup could not see any disk: the VirtIO SCSI controller is not supported out of the box. I loaded its driver from the VirtIO image."),
+         outils=["Proxmox", "Windows Server 2022", "Active Directory", "DNS"]),
     dict(id="mini-batak-pro", nom=("Mini Batak Pro, infrastructure réseau segmentée", "Mini Batak Pro, a segmented network infrastructure"),
          cadre=("Projet de terminale, bac pro CIEL", "Final-year project, vocational bac CIEL"), quand=("Mars – juin 2026", "March – June 2026"), date="2026-06",
          court=("Transmettre les données d'un objet connecté ESP32-S3 vers un serveur Node-RED, à travers un réseau segmenté et un pare-feu à quatre zones.",
@@ -168,12 +212,12 @@ PROJETS = [
                  "Diagram simplified to one host per VLAN: the 2960 switch reaches the 2901 router over a trunk link.")),
     dict(id="homelab", nom=("Homelab personnel sous Proxmox", "Personal Proxmox homelab"),
          cadre=("Projet personnel, en préparation", "Personal project, in preparation"), quand=("2026", "2026"), date="2026",
-         court=("Un mini PC à la maison pour reprendre les TP dans un environnement de test et héberger mon bot Cyber.",
-                "A mini PC at home to redo my labs in a test environment and host my Cyber bot."),
+         court=("Un mini PC à la maison pour reprendre les TP dans un environnement de test et héberger mes projets.",
+                "A mini PC at home to redo my labs in a test environment and host my projects."),
          faits=[
              ("Machines Linux, Windows et Kali Linux pour reprendre les TP réseau", "Linux, Windows and Kali Linux machines to redo network labs"),
              ("Approfondir DHCP, DNS, les pare-feu et la sécurisation d'un serveur", "Going further with DHCP, DNS, firewalls and server hardening"),
-             ("Héberger Cyber dans un conteneur Docker, sans port exposé, derrière le tunnel Cloudflare", "Hosting Cyber in a Docker container, with no exposed port, behind the Cloudflare tunnel"),
+             ("Héberger mes projets dans des conteneurs Docker, sans port exposé, derrière un tunnel Cloudflare", "Hosting my projects in Docker containers, with no exposed port, behind a Cloudflare tunnel"),
          ],
          titre_faits=("Objectifs", "Goals"),
          outils=["Proxmox", "Linux", "Kali", "Docker"],
@@ -220,19 +264,26 @@ PROJETS = [
          ],
          outils=["PowerShell", "Winget", "Windows 10"],
          schema=("Illustration : installation de logiciels en ligne de commande avec Winget.", "Illustration: installing software from the command line with Winget.")),
+    dict(id="cyber", nom=("Cyber, bot Discord", "Cyber, a Discord bot"),
+         cadre=("Projet personnel, en ligne", "Personal project, live"), quand=("Depuis octobre 2026", "Since October 2026"), date="2026-10", lien=("https://cyberbot.fr", "cyberbot.fr"),
+         court=("Un bot Discord gratuit : modération, tickets, niveaux et sondages. J'ai mené le projet et mis en place l'infrastructure ; le code est écrit avec l'IA Claude.",
+                "A free Discord bot: moderation, tickets, levels and polls. I led the project and set up the infrastructure; the code is written with the AI Claude."),
+         faits=[],
+         outils=["Discord", "Cloudflare", "SQLite"]),
 ]
 
 # Noms courts, pour les renvois depuis les compétences
 NOMS_COURTS = {
-    "cyber": ("Cyber", "Cyber"), "mini-batak-pro": ("Mini Batak Pro", "Mini Batak Pro"), "inter-vlan": ("Routage inter-VLAN", "Inter-VLAN routing"),
+    "cyber": ("Cyber", "Cyber"), "feeleat": ("FeelEat", "FeelEat"), "vitrine-du-perche": ("Vitrine du Perche", "Vitrine du Perche"), "sully26": ("Sully26", "Sully26"), "mini-batak-pro": ("Mini Batak Pro", "Mini Batak Pro"), "inter-vlan": ("Routage inter-VLAN", "Inter-VLAN routing"),
     "homelab": ("Homelab", "Homelab"), "ipfire": ("Pare-feu IPFire", "IPFire firewall"), "active-directory-dhcp": ("Active Directory et DHCP", "Active Directory and DHCP"),
     "deux-reseaux": ("Deux réseaux IP", "Two IP networks"), "postes-svfi": ("Postes chez SVFI", "Workstations at SVFI"),
 }
 
 # Versions courtes pour le CV (français, une page)
-CV_CYBER = ["DNS, tunnel Cloudflare sans port ouvert, conformité RGPD, sauvegardes", "Six audits de sécurité menés avec l'IA, plus de 50 points corrigés"]
+CV_FEELEAT = ["Séances guidées, analyse des repas par photo avec l'IA Gemini, mode hors ligne ; mise en ligne bloquée si un test échoue"]
+CV_VITRINE = ["Création de sites internet et de fiches Google pour les professionnels ; offre, échanges avec les clients et mise en ligne"]
 CV_BATAK = ["VLAN et trunk Cisco, Proxmox, pare-feu IPFire à quatre zones, serveur Node-RED et MQTT en DMZ", "Flux MQTT bloqué diagnostiqué dans les journaux du pare-feu"]
-CV_COMPETENCES = [   # même ordre que COMPETENCES
+CV_COMPETENCES = [   # même ordre que COMPETENCES (la dernière, propre au site, n'y est pas)
     "Cisco IOS (console, SSH), VLAN, trunk, routage inter-VLAN, adressage IPv4, sous-réseaux, DNS (TP)",
     "pare-feu IPFire, DMZ, filtrage, segmentation, lecture de journaux, notions de RGPD (TP et projet)",
     "Windows Server (Active Directory, GPO, DHCP), Linux Debian (DHCP, SSH), Bash (TP)",
@@ -240,38 +291,6 @@ CV_COMPETENCES = [   # même ordre que COMPETENCES
     "assistance aux utilisateurs, postes Windows, PowerShell, Winget, dépannage matériel (entreprise)",
     "C/C++ sur Arduino, lecture de schémas, brasage (bases)",
 ]
-
-# --- Cyber : détail -------------------------------------------------------------
-CYBER = dict(
-    intro=("Un serveur Discord empile souvent cinq ou six bots différents. J'ai voulu un seul bot, gratuit et modulable, qui remplace les autres : modération, automod, tickets, niveaux, giveaways et vérification, avec en plus un module pour réviser les réseaux au niveau CCNA.",
-           "A Discord server often stacks five or six different bots. I wanted a single free and modular bot to replace them: moderation, automod, tickets, levels, giveaways and verification, plus a module to revise networking at CCNA level."),
-    role=("Porteur du projet et responsable de l'infrastructure. Le code a été écrit avec l'IA Claude, utilisée comme développeur et formateur. De mon côté :",
-          "Project owner, in charge of the infrastructure. The code was written with the AI Claude, used as developer and tutor. My part:"),
-    faits=[
-        ("Définir les besoins, prioriser les versions et tester chaque livraison sur mes serveurs", "Defining the requirements, prioritising versions and testing every release on my servers"),
-        ("Configurer l'infrastructure : nom de domaine (OVH), DNS et sécurité (Cloudflare), GitHub, portail développeur Discord, hébergeur", "Setting up the infrastructure: domain name (OVH), DNS and security (Cloudflare), GitHub, Discord developer portal, hosting provider"),
-        ("Faire réaliser avec l'IA six audits de sécurité, dont un test d'intrusion de mes propres services, et décider quoi corriger", "Having the AI run six security audits, including a penetration test of my own services, and deciding what to fix"),
-        ("Documenter tout le projet, étape par étape", "Documenting the whole project, step by step"),
-    ],
-    chiffres=[
-        (("20 à 61", "20 to 61"), ("commandes, en français et en anglais, du 25 au 30 octobre 2026", "commands, in French and English, from 25 to 30 October 2026")),
-        (("6 audits", "6 audits"), ("de sécurité menés avec l'IA, plus de 50 points corrigés", "security audits run with AI, over 50 issues fixed")),
-        (("0 faille", "0 flaws"), ("critique ou élevée au dernier audit", "of critical or high severity in the last audit")),
-        (("0 port", "0 ports"), ("ouvert sur ma box : le panel passe par un tunnel Cloudflare", "open on my router: the panel goes through a Cloudflare tunnel")),
-    ],
-    place=[
-        (("Réseau", "Network"), ("DNS (A, CNAME, TXT, SPF, DMARC), domaine cyberbot.fr en HTTPS, tunnel Cloudflare, problème IPv4/IPv6 résolu.", "DNS (A, CNAME, TXT, SPF, DMARC), cyberbot.fr over HTTPS, Cloudflare tunnel, IPv4/IPv6 issue solved.")),
-        (("Sécurité", "Security"), ("Secrets jamais publiés, moindre privilège, protections contre le XSS, le CSRF et le SSRF, sauvegardes automatiques. Panel d'abord fermé par Cloudflare Access, puis ouvert à tous après un audit dédié.", "Secrets never published, least privilege, protection against XSS, CSRF and SSRF, automatic backups. The panel was first locked behind Cloudflare Access, then opened to everyone after a dedicated audit.")),
-        (("RGPD", "GDPR"), ("Commande /mesdonnees (accès et effacement), suppression automatique des données, politique de confidentialité et mentions légales.", "A /mesdonnees command (access and erasure), automatic data deletion, privacy policy and legal notice.")),
-        (("Données", "Data"), ("Passage de fichiers JSON à une base SQLite, avec import automatique et repli de secours.", "Move from JSON files to an SQLite database, with automatic import and a fallback.")),
-        (("Incident", "Incident"), ("Serveur supprimé par l'hébergeur : retour en local, régénération de tous les secrets, mise en place de sauvegardes.", "Server deleted by the hosting provider: back to running locally, all secrets regenerated, backups set up.")),
-        (("Module CCNA", "CCNA module"), ("47 fiches de cours, 498 questions de quiz, un glossaire et un défi du jour.", "47 lessons, 498 quiz questions, a glossary and a daily challenge.")),
-    ],
-    appris=("Lire un message d'erreur avant de paniquer, toujours avoir une sauvegarde, ne pas confier l'essentiel à un hébergement gratuit, et piloter un projet avec des règles claires, des tests systématiques et une bonne documentation.",
-            "Read an error message before panicking, always keep a backup, never trust free hosting with what matters, and run a project with clear rules, systematic testing and good documentation."),
-    schema=("Le visiteur arrive chez Cloudflare, puis le connecteur du tunnel, installé sur ma machine, transmet la demande au panel en local. Aucun port n'est ouvert sur ma box.",
-            "Visitors reach Cloudflare, then the tunnel connector installed on my machine passes the request to the panel locally. No port is open on my router."),
-)
 
 # --- À propos -------------------------------------------------------------------
 PROPOS = [
@@ -302,3 +321,49 @@ SCHEMAS_EN = {
     "tunnel chiffré": "encrypted tunnel", "commandes slash": "slash commands", "tunnel chiffré (aucun port ouvert)": "encrypted tunnel (no open port)",
     "déploiement du code": "code deployment", "site public": "public website",
 }
+
+# --- Accueil : une forme de la scène animée par étape ----------------------------
+# (projet, titre court) ; la forme porte le même nom que le projet dans assets/scripts/scene.js
+VITRINES = [
+    ("feeleat", ("FeelEat", "FeelEat"), ("L'IA regarde l'assiette et prépare la séance.", "The AI looks at the plate and plans the workout.")),
+    ("vitrine-du-perche", ("Vitrine du Perche", "Vitrine du Perche"), ("Mettre les métiers du Perche en vitrine.", "A shop window for the trades of the Perche.")),
+    ("sully26", ("Sully26", "Sully26"), ("Toute une entreprise à construire, serveur après serveur.", "A whole company to build, server after server.")),
+    ("mini-batak-pro", ("Mini Batak Pro", "Mini Batak Pro"), ("Quatre zones, un pare‑feu, seulement les flux utiles.", "Four zones, one firewall, only the traffic that is needed.")),
+]
+
+# Son goût pour la création avec l'IA (formulé par Enzo le 31/12/2026 : « cet outil magique »)
+IDEES = dict(
+    titre=("Créer avec l'IA", "Creating with AI"),
+    phrase=("J'ai une idée, et elle prend vie.", "I have an idea, and it comes to life."),
+    txt=[("Ce que j'aime avec l'IA, c'est créer. Je pars d'une idée, je la décris en français, et elle devient une application que tout le monde peut ouvrir. Pour moi, c'est un outil magique.",
+          "What I love about AI is creating. I start from an idea, describe it in plain words, and it becomes an app anyone can open. To me, it is a magical tool."),
+         ("La magie ne fait pas tout. C'est moi qui choisis ce qui mérite d'exister, qui teste chaque version et qui décide quoi corriger.",
+          "Magic does not do everything. I choose what deserves to exist, I test every version and I decide what to fix.")],
+)
+
+# --- Ce qu'une IA lit : questions, réponses et nœud des données structurées montré à côté
+# (question, réponse, "Type clé clé…" dans le JSON-LD de l'accueil)
+QUESTIONS = [
+    (("Que recherche Enzo ?", "What is Enzo looking for?"),
+     ("Une alternance en licence, licence professionnelle ou bachelor en cybersécurité et réseaux, à partir de septembre 2028, après son BTS CIEL.",
+      "A work-study place on a bachelor's or professional bachelor's degree in cybersecurity and networks, from September 2028, after his BTS CIEL."),
+     "Person name seeks"),
+    (("A-t-il une expérience en entreprise ?", "Does he have company experience?"),
+     ("Oui. Il est technicien informatique en alternance chez SOPARCO SAS jusqu'en août 2028. Avant cela, il a fait des stages chez SVFI Informatique, WI Informatique et Optymum Electronic.",
+      "Yes. He is a work-study IT technician at SOPARCO SAS until August 2028. Before that, he did placements at SVFI Informatique, WI Informatique and Optymum Electronic."),
+     "Person name jobTitle worksFor affiliation"),
+    (("Quels diplômes et certificats a-t-il ?", "What diplomas and certificates does he have?"),
+     ("Un bac professionnel CIEL, mention Bien, obtenu en 2026, et trois certificats Cisco Networking Academy. Le premier module du CCNA est en cours.",
+      "A vocational baccalaureate CIEL, with honours, earned in 2026, and three Cisco Networking Academy certificates. The first CCNA module is in progress."),
+     "Person name hasCredential"),
+    (("Quels projets a-t-il menés ?", "What projects has he led?"),
+     ("Deux projets créés avec l'IA sont en ligne : l'application FeelEat et le site Vitrine du Perche. En BTS, il construit Sully26, le système d'information d'une entreprise fictive. Au lycée, il a mené Mini Batak Pro, un réseau segmenté avec un pare-feu à quatre zones.",
+      "Two projects created with AI are live: the FeelEat app and the Vitrine du Perche website. For his BTS he is building Sully26, the information system of a fictitious company. At school he completed Mini Batak Pro, a segmented network with a four-zone firewall."),
+     "ItemList name itemListElement"),
+    (("Écrit-il le code lui-même ?", "Does he write the code himself?"),
+     ("Pas celui de ses applications : il est écrit avec l'IA, et c'est dit sur chaque projet. Enzo définit le besoin, met en place l'infrastructure, teste et décide. Les configurations réseau, elles, sont faites en TP, en ligne de commande.",
+      "Not for his apps: that code is written with AI, and each project says so. Enzo defines the need, sets up the infrastructure, tests and decides. The network configurations are done in labs, from the command line."),
+     "Person name knowsAbout"),
+]
+CONSIGNE = ("Lis https://enzocerejo.fr/llms.txt et dis-moi en quoi le profil d'Enzo Cerejo correspond, ou non, à mon offre : ",
+            "Read https://enzocerejo.fr/llms.txt and tell me how Enzo Cerejo's profile does, or does not, match my offer: ")

@@ -1,10 +1,11 @@
 /* Portfolio d'Enzo Cerejo. Police Archivo (licence SIL OFL 1.1), hébergée ici : aucune requête vers Google. */
 @font-face{font-family:"Archivo";font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(../polices/archivo-latin.woff2) format("woff2")}
 :root{
-  --encre:#0e1b33; --gris:#51607a; --bleu:#1747c9; --nuit:#0f2f8a; --fond:#fff; --teinte:#eef2fb; --trait:#cdd6e6;
+  --encre:#070b1e; --gris:#4c5573; --bleu:#1a35f0; --nuit:#0b1ca8; --fond:#fff; --teinte:#eceffe; --trait:#c9cfee; --paquet:#ff7847;
   color-scheme:light;
 }
 *{box-sizing:border-box}
+@view-transition{navigation:auto}
 html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--fond);color:var(--encre);font:400 17px/1.6 "Archivo","Segoe UI",system-ui,sans-serif}
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
@@ -17,29 +18,22 @@ a{color:var(--bleu);text-underline-offset:.18em;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--bleu);outline-offset:3px;border-radius:2px}
 img{display:block;max-width:100%;height:auto}
-.cadre{max-width:1160px;margin:0 auto;padding:0 24px}
+.cadre{max-width:1280px;margin:0 auto;padding:0 24px}
 .saut{position:absolute;left:-999px}
 .saut:focus{left:16px;top:12px;z-index:9;background:#fff;padding:8px 14px}
 
 /* En-tête */
-.tete{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--trait)}
+.tete{position:sticky;top:0;z-index:5;background:var(--bleu);color:#fff}
 .tete .cadre{display:flex;align-items:center;gap:28px;min-height:64px}
-.marque{font-weight:750;font-stretch:108%;font-size:18px;color:var(--encre);text-decoration:none;white-space:nowrap}
+.marque{font-weight:750;font-stretch:108%;font-size:18px;color:#fff;text-decoration:none;white-space:nowrap}
 .tete nav{margin-left:auto}
 .tete ul{display:flex;gap:26px;list-style:none}
-.tete li a,.langue{display:block;padding:8px 0;font-size:15.5px;color:var(--encre);text-decoration:none}
-.tete li a:hover,.langue:hover,.tete [aria-current]{color:var(--bleu);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.4em}
-.langue{padding-left:26px;border-left:1px solid var(--trait)}
+.tete li a,.langue{display:block;padding:8px 0;font-size:15.5px;color:#fff;text-decoration:none}
+.tete li a:hover,.langue:hover,.tete [aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.4em}
+.langue{padding-left:26px;border-left:1px solid #ffffff59}
+.tete :focus-visible,.monde :focus-visible,#ia :focus-visible{outline-color:#fff}
 
-/* Ouverture : le portrait repose sur le bandeau bleu */
-.ouverture{background:var(--teinte)}
-.ouverture .cadre{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:40px;align-items:end}
-.identite{padding:56px 0 52px;align-self:center}
-.identite p{max-width:36em}
 .accroche{font-size:clamp(19px,1.75vw,22px);line-height:1.45}
-.identite .accroche{margin:30px 0 12px}
-.identite .accroche+p{color:var(--gris)}
-.portrait{width:100%;mix-blend-mode:multiply;filter:brightness(1.02)}
 .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:28px}
 .bouton{display:inline-block;padding:11px 20px;border:1.5px solid var(--bleu);border-radius:4px;background:none;color:var(--bleu);font:600 16px/1.35 "Archivo",system-ui,sans-serif;text-decoration:none;cursor:pointer}
 .bouton:hover{background:var(--bleu);color:#fff}
@@ -47,17 +41,81 @@ img{display:block;max-width:100%;height:auto}
 .bouton.plein:hover{background:var(--nuit);border-color:var(--nuit)}
 .bouton:disabled{opacity:.6;cursor:default}
 
-.recherche{background:var(--bleu);color:#fff}
-.recherche .cadre{display:grid;grid-template-columns:230px minmax(0,1fr);gap:48px;padding-top:36px;padding-bottom:38px}
-.recherche h2{font-size:22px}
-.recherche dl{display:grid;grid-template-columns:1.35fr 1fr 1.1fr;gap:32px}
-.recherche dt{font-size:15px;color:#d5e0ff}
-.recherche dd{font-size:19px;font-weight:600;line-height:1.35;margin-top:4px}
+/* Le monde cobalt : ouverture et projets, devant la scène en particules (assets/scripts/scene.js) */
+.cache{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.monde{position:relative;background:var(--bleu);color:#fff;overflow:clip}
+.scene{position:sticky;top:0;display:block;width:100%;height:100vh;height:100lvh;margin-bottom:-100vh;margin-bottom:-100lvh;pointer-events:none}
+.monde .bouton{border-color:#fff;color:#fff}
+.monde .bouton:hover{background:#fff;color:var(--bleu)}
+.monde .bouton.plein{background:#fff;color:var(--bleu)}
+.monde .bouton.plein:hover{background:var(--encre);border-color:var(--encre);color:#fff}
+.hero{position:relative;min-height:calc(100svh - 64px);display:grid}
+.hero .cadre{width:100%;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-rows:1fr auto auto;gap:0 40px;padding-top:36px;padding-bottom:44px}
+.hero h1{position:relative;z-index:1;grid-area:1/1;align-self:center;font-size:clamp(76px,min(14vw,25vh),216px);line-height:.84;letter-spacing:-.045em;font-weight:760;font-stretch:96%;white-space:nowrap}
+.hero h1 span{display:block}
+.hero h1 i{font-style:normal}
+.portrait{grid-area:1/2/4/3;align-self:end;justify-self:center;width:min(100%,560px);margin-bottom:-44px;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.15) brightness(1.08);transition:opacity .7s}
+.avec-scene .portrait{opacity:0}
+.intro{grid-area:2/1;max-width:34em}
+.recherche{grid-area:3/1;max-width:36em;margin-top:30px;padding-top:18px;border-top:1px solid #ffffff73}
+.recherche h2{font-size:17px;font-weight:700;letter-spacing:0}
+.recherche p{font-size:17px;margin-top:4px}
+
+.panneau{position:relative;min-height:112svh;display:grid;align-items:center;padding:60px 0}
+.panneau .cadre{width:100%}
+.texte-panneau{max-width:540px}
+.avec-scene [data-cote=gauche] .texte-panneau{margin-left:auto}
+.panneau h3{font-size:clamp(46px,6.4vw,92px);font-weight:780;line-height:.92;letter-spacing:-.035em;font-stretch:100%}
+.phrase{font-size:clamp(21px,2vw,27px);font-weight:600;line-height:1.25;margin:20px 0 14px;text-wrap:balance}
+.panneau p+p{margin-top:12px}
+.panneau .outils{color:#dfe4ff}
+.panneau .actions{margin-top:26px}
+.panneau .index{margin-top:18px}
+.panneau .index li{border-color:#ffffff4d;padding:11px 0}
+.panneau .index a{color:#fff}
+.panneau .index span{color:#dfe4ff}
+.pause{position:fixed;right:18px;bottom:18px;z-index:4;padding:8px 14px;border:1px solid #ffffff8c;border-radius:4px;background:var(--bleu);color:#fff;font:500 14px/1.3 "Archivo",system-ui,sans-serif;cursor:pointer}
+.pause:hover{background:#fff;color:var(--bleu)}
+.pause[hidden]{display:none}
+
+/* Ce qu'une IA lit */
+#ia{background:var(--encre);color:#fff;padding:120px 0}
+#ia h2{font-size:clamp(40px,6.6vw,94px);font-weight:780;line-height:.94;letter-spacing:-.035em;max-width:11em}
+#ia .accroche{max-width:38em;margin:26px 0 52px}
+.lecture{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.lecture:not(:has(.donnees)){grid-template-columns:minmax(0,46em)}
+.questions details{border-top:1px solid #ffffff40}
+.questions details:last-child{border-bottom:1px solid #ffffff40}
+.questions summary{padding:18px 34px 18px 0;font-size:20px;font-weight:650;line-height:1.3;cursor:pointer;list-style:none;position:relative}
+.questions summary::-webkit-details-marker{display:none}
+.questions summary::after{content:"";position:absolute;right:6px;top:25px;width:10px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .25s}
+.questions [open] summary::after{transform:translateY(5px) rotate(225deg)}
+.questions summary:hover{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.questions p{padding:0 34px 22px 0;color:#dfe4ff}
+.donnees{position:sticky;top:88px;background:var(--bleu);border-radius:6px;overflow:hidden}
+.donnees p{padding:14px 20px;font-size:15px;font-weight:600;border-bottom:1px solid #ffffff40}
+.donnees pre{margin:0;padding:18px 20px 22px;height:min(440px,60vh);overflow:auto;font:13.5px/1.6 ui-monospace,"Cascadia Code",Consolas,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#dfe4ff}
+.donnees b{color:#fff;font-weight:700}
+.donnees span{animation:lire .35s both cubic-bezier(.2,.8,.2,1)}
+@keyframes lire{from{opacity:0;background:var(--paquet)}}
+.essai{margin-top:64px;max-width:46em}
+.essai h3{font-size:24px}
+#consigne{margin-top:12px;font-size:19px;overflow-wrap:anywhere}
+#ia .bouton{border-color:#fff;color:#fff}
+#ia .bouton.plein,#ia .bouton:hover{background:#fff;color:var(--encre)}
+
+/* Titres dont la largeur s'ouvre en entrant dans l'écran */
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+  @keyframes ouvrir{from{font-stretch:62%}to{font-stretch:108%}}
+  @keyframes ouvrir-grand{from{font-stretch:62%;letter-spacing:-.05em}to{font-stretch:112%;letter-spacing:-.035em}}
+  html:not(.fige) .colonnes>h2{animation:ouvrir linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+  html:not(.fige) #ia h2,html:not(.fige) .panneau h3{animation:ouvrir-grand linear both;animation-timeline:view();animation-range:entry 0% cover 42%}
+}}
 
 /* Sections : titre à gauche, contenu à droite */
-section:not(.recherche),.projet{padding:80px 0}
+section:not(.recherche):not(.vitrines):not(#ia),.projet{padding:80px 0}
 section+section:not(.teinte):not(.recherche){border-top:1px solid var(--trait)}
-.recherche+section,.teinte+section{border-top:0!important}
+#ia+section,.teinte+section{border-top:0!important}
 .teinte{background:var(--teinte)}
 .colonnes{display:grid;grid-template-columns:230px minmax(0,1fr);gap:48px;align-items:start}
 .colonnes>*{min-width:0}
@@ -81,28 +139,16 @@ section+section:not(.teinte):not(.recherche){border-top:1px solid var(--trait)}
 .preuves{font-size:15.5px}
 .preuves b{font-weight:650}
 
-/* Projets sur l'accueil */
-.phare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start;background:#fff;border:1px solid var(--trait);border-radius:6px;padding:32px}
-.phare+.phare{margin-top:24px}
-.phare.vertical{grid-template-columns:minmax(0,1fr)}
-.phare h3{font-size:25px;font-stretch:106%;margin:6px 0 12px}
-.phare p+p{margin-top:12px}
-.phare .actions{margin-top:22px}
-.phare ul{margin:12px 0}
-.captures{display:grid;gap:16px}
-.captures img{border-radius:4px}
-.cadre-projet{color:var(--gris);font-size:15.5px}
-.autres{margin:44px 0 6px;font-size:22px}
 .corps .index,.index{list-style:none}
 .index li,.corps .index li{display:flex;justify-content:space-between;gap:6px 24px;flex-wrap:wrap;margin:0;padding:13px 0;max-width:none;border-top:1px solid var(--trait)}
 .index li:first-child{border-top:0}
 .index a{font-weight:600}
 .index span{color:var(--gris);font-size:15.5px}
 
+.capture{margin-top:30px}
 figcaption{margin-top:12px;font-size:15px;line-height:1.5;color:var(--gris);max-width:46em}
 figure img{border:1px solid var(--trait);border-radius:4px}
 .schema{margin-top:26px}
-.phare .schema{margin-top:0}
 .schema svg{display:block;width:100%;max-width:560px;height:auto}
 .schema.large svg{max-width:none}
 .schema:not(.large) .defile{max-width:598px}
@@ -127,9 +173,6 @@ figure img{border:1px solid var(--trait);border-radius:4px}
 .projet header dt{color:var(--gris)}
 .projet .corps h3{margin:34px 0 8px;font-size:21px}
 .projet .accroche{max-width:36em}
-.chiffres{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:36px 0 0;padding:26px 0;border-block:1px solid var(--trait)}
-.chiffres dt{font-size:27px;font-weight:720;font-stretch:108%;color:var(--bleu);line-height:1.1}
-.chiffres dd{font-size:15px;line-height:1.45;margin-top:6px}
 
 /* Contact */
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px;margin-top:28px;max-width:760px}
@@ -159,11 +202,24 @@ form .actions{margin-top:0}
 .pied ul{display:flex;flex-wrap:wrap;gap:8px 24px;list-style:none}
 
 @media (max-width:960px){
-  .colonnes,.recherche .cadre{grid-template-columns:minmax(0,1fr);gap:26px}
-  .phare{grid-template-columns:minmax(0,1fr)}
-  .ouverture .cadre{grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:28px}
+  .colonnes{grid-template-columns:minmax(0,1fr);gap:26px}
+  .lecture{grid-template-columns:minmax(0,1fr);gap:28px}
+  .donnees{position:static}
+}
+/* Écran étroit : la forme en haut, le texte passe devant */
+@media (max-width:900px){
+  .hero .cadre{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto;padding-top:0;padding-bottom:32px;align-content:end}
+  .hero .portrait{grid-area:1/1;width:min(78vw,42svh);margin:0}
+  .avec-scene .hero .portrait{width:auto;height:44svh;visibility:hidden}
+  .hero h1{grid-area:2/1;font-size:clamp(64px,22vw,150px);margin-bottom:20px}
+  .intro{grid-area:3/1}
+  .recherche{grid-area:4/1;margin-top:24px}
+  .panneau{min-height:0;padding:56px 0;align-items:end}
+  .avec-scene .panneau{padding:58svh 0 26svh}
+  .avec-scene .texte-panneau{margin:0!important;max-width:none;background:var(--bleu);padding:22px 0 6px}
 }
 @media (max-width:700px){
+  .pause{top:9px;bottom:auto;right:92px;z-index:6;padding:6px 11px}
   body{font-size:16.5px}
   .cadre{padding:0 20px}
   .tete .cadre{flex-wrap:wrap;gap:0 16px;padding-top:8px}
@@ -172,19 +228,13 @@ form .actions{margin-top:0}
   .tete ul{justify-content:space-between;gap:10px}
   .tete li a{font-size:13.5px;padding:8px 0 10px;white-space:nowrap}
   html{scroll-padding-top:100px}
-  .ouverture .cadre{grid-template-columns:minmax(0,1fr);gap:0}
-  .identite{padding:44px 0 8px}
-  .portrait{width:min(300px,80%);margin:0 auto}
-  .recherche dl,.deux,.certifs,form{grid-template-columns:minmax(0,1fr)}
-  .recherche dl{gap:18px}
-  section:not(.recherche),.projet{padding:52px 0}
+  .deux,.certifs,form{grid-template-columns:minmax(0,1fr)}
+  #ia{padding:72px 0}
+  section:not(.recherche):not(.vitrines):not(#ia),.projet{padding:52px 0}
   .fiche>div,.ligne{grid-template-columns:minmax(0,1fr);gap:4px}
   .ligne{gap:10px}
-  .phare{padding:22px 18px}
-  .chiffres{grid-template-columns:repeat(2,minmax(0,1fr))}
   .schema.large svg{width:680px}
-  .projet:first-of-type .schema.large svg{width:900px}
   .certifs{gap:32px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{.tete,form,.actions{display:none}section:not(.recherche),.projet{padding:20px 0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.donnees span,.portrait,.questions summary::after{animation:none;transition:none}}
+@media print{.monde{background:none;color:var(--encre)}.scene,.pause,.donnees,.tete,form,.actions{display:none}section:not(.recherche),.projet{padding:20px 0}}

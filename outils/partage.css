@@ -1,7 +1,7 @@
 body{width:1200px;height:630px;overflow:hidden}
-.haut{height:510px;background:var(--teinte);display:flex;justify-content:space-between;align-items:flex-end;padding:0 72px}
-.haut>div{align-self:center}
-.haut h1{font-size:128px}
-.haut p{font-size:29px;margin-top:26px}
-.haut img{width:480px;mix-blend-mode:multiply;filter:brightness(1.02)}
-.bas{height:120px;background:var(--bleu);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:0 72px;font-size:29px}
+.monde,.hero{height:630px;min-height:0}
+.hero .cadre{padding:44px 60px;grid-template-rows:1fr auto}
+.hero h1{font-size:178px;font-stretch:112%}
+.intro p{font-size:30px;line-height:1.35}
+.intro p+p{margin-top:14px}
+.pause{display:none}
