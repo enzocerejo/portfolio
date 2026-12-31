@@ -39,11 +39,12 @@ ESSENTIEL = [
     (("Localisation", "Location"), ("Sablons-sur-Huisne, Orne (61), à 10 km de Nogent-le-Rotrou", "Sablons-sur-Huisne, Orne, France, 10 km from Nogent-le-Rotrou")),
 ]
 
+# `accueil` : numéros des points montrés sur la page d'accueil (tout est dans parcours/)
 # --- Expérience professionnelle -------------------------------------------------
 EXPERIENCES = [
     dict(quand=("Sept. 2026 – août 2028", "Sept. 2026 – Aug. 2028"), debut="2026-09", fin="2028-08", type=("Alternance", "Work-study"),
          poste=("Technicien informatique en alternance", "IT technician (work-study)"),
-         org="SOPARCO SAS", detail=("service informatique, deux sites", "IT department, two sites"), url="https://www.soparco.com/",
+         org="SOPARCO SAS", detail=("service informatique, deux sites", "IT department, two sites"), url="https://www.soparco.com/", accueil=(0, 2, 3),
          points=[
              ("Assistance aux utilisateurs des bureaux et des ateliers : résolution de problèmes et besoins matériels courants", "Support for office and workshop users: problem solving and everyday hardware needs"),
              ("Interventions liées au réseau", "Network-related interventions"),
@@ -51,7 +52,7 @@ EXPERIENCES = [
              ("À venir : connexion Wi-Fi de terminaux et d'imprimantes, puis baie informatique et équipements d'un nouveau bâtiment", "Coming up: Wi-Fi connection of terminals and printers, then the network rack and equipment of a new building"),
          ]),
     dict(quand=("Nov. 2024 – avr. 2025", "Nov. 2024 – Apr. 2025"), debut="2024-11", fin="2025-04", type=("Stage, 2 × 1 mois", "Placement, 2 × 1 month"),
-         poste=("Technicien informatique", "IT technician"), org="SVFI Informatique", detail=("Bretoncelles", "Bretoncelles"), url="",
+         poste=("Technicien informatique", "IT technician"), org="SVFI Informatique", detail=("Bretoncelles", "Bretoncelles"), url="", accueil=(0, 1),
          points=[
              ("Installations de logiciels automatisées avec PowerShell et Winget", "Automated software installations with PowerShell and Winget"),
              ("Préparation de postes Windows 10 pour les clients", "Preparation of Windows 10 computers for customers"),
@@ -338,21 +339,18 @@ VITRINES = [
 # L'essentiel : les critères que les recruteurs et les écoles regardent en premier, dans leur ordre
 # (étude Apec 2025 sur l'alternance, Parcoursup, France Travail ; voir README)
 CRITERES = [
-    (("Mon projet", "My goal"), ("Me spécialiser en cybersécurité, toujours en alternance : dans ce domaine, l'expérience en entreprise est essentielle.", "To specialise in cybersecurity, still as a work-study student: in this field, company experience is essential.")),
-    (("En entreprise", "At work"), ("Technicien informatique en alternance chez SOPARCO SAS jusqu'en août 2028, après des stages chez SVFI et WI Informatique.", "Work-study IT technician at SOPARCO SAS until August 2028, after placements at SVFI and WI Informatique.")),
-    (("Avec les autres", "With others"), ("J'aide les utilisateurs des bureaux et des ateliers. Au rugby, je joue ma sixième saison dans le même club.", "I support office and workshop users. In rugby, I am playing my sixth season with the same club.")),
+    (("Mon projet", "My goal"), ("La cybersécurité, toujours en alternance.", "Cybersecurity, still as a work-study student.")),
     (("Diplômes", "Diplomas"), ("Bac pro CIEL mention Bien, BTS CIEL en cours, trois certificats Cisco.", "Vocational baccalaureate CIEL with honours, BTS CIEL in progress, three Cisco certificates.")),
-    (("Technique", "Technical skills"), ("VLAN, pare-feu, Active Directory, Proxmox, pratiqués en TP et dans un projet complet.", "VLANs, firewalls, Active Directory, Proxmox, practised in labs and in one complete project.")),
+    (("Technique", "Technical skills"), ("VLAN, pare-feu, Active Directory, Proxmox.", "VLANs, firewalls, Active Directory, Proxmox.")),
+    (("Avec les autres", "With others"), ("J'aide les utilisateurs au travail. Au rugby, sixième saison dans le même club.", "I support users at work. In rugby, sixth season with the same club.")),
 ]
 
 # Son goût pour la création avec l'IA (formulé par Enzo le 31/12/2026 : « cet outil magique »)
 IDEES = dict(
     titre=("Créer avec l'IA", "Creating with AI"),
     phrase=("J'ai une idée, et elle prend vie.", "I have an idea, and it comes to life."),
-    txt=[("Ce que j'aime avec l'IA, c'est créer. Je pars d'une idée, je la décris en français, et elle devient une application que tout le monde peut ouvrir. Pour moi, c'est un outil magique.",
-          "What I love about AI is creating. I start from an idea, describe it in plain words, and it becomes an app anyone can open. To me, it is a magical tool."),
-         ("La magie ne fait pas tout. C'est moi qui choisis ce qui mérite d'exister, qui teste chaque version et qui décide quoi corriger.",
-          "Magic does not do everything. I choose what deserves to exist, I test every version and I decide what to fix.")],
+    txt=[("Ce que j'aime avec l'IA, c'est créer : je décris mon idée, et elle devient une application que tout le monde peut ouvrir. Un outil magique, mais c'est moi qui choisis, qui teste et qui décide quoi corriger.",
+          "What I love about AI is creating: I describe my idea, and it becomes an app anyone can open. A magical tool, but I am the one who chooses, tests and decides what to fix.")],
 )
 
 # --- Ce qu'une IA lit : questions, réponses et nœud des données structurées montré à côté

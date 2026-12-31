@@ -49,6 +49,25 @@ class Page:
         return (self.base + cible or "./") + ancre
 
 
+SOPARCO = next(e["url"] for e in C.EXPERIENCES if "SOPARCO" in e["org"])
+
+
+def relier(html):
+    """Met le lien vers SOPARCO sur chaque mention visible, sauf dans un lien, un titre d'onglet ou un script."""
+    sortie, ferme = [], None
+    for bout in re.split(r"(<[^>]*>)", html):
+        if bout.startswith("<"):
+            nom = re.match(r"</?([a-z0-9]*)", bout)[1]
+            if ferme is None and nom in ("a", "script", "style", "title", "option", "button", "summary") and bout[1] != "/":
+                ferme = nom
+            elif nom == ferme and bout[1] == "/":
+                ferme = None
+        elif ferme is None:
+            bout = re.sub(r"SOPARCO(?: SAS)?", lambda m: f'<a href="{SOPARCO}" rel="noopener">{m[0]}</a>', bout)
+        sortie.append(bout)
+    return "".join(sortie)
+
+
 def attr(v):
     return escape(v, quote=True)
 
@@ -221,6 +240,11 @@ def accueil(p):
     b, t = p.base, p.t
     r = C.RECHERCHE
     px = {x["id"]: x for x in C.PROJETS}
+    detail = f'<p class="suite"><a href="{p.lien("parcours")}{{}}">{{}}</a></p>'
+    exp = ""
+    for e in C.EXPERIENCES[:2]:
+        org = f'<a href="{e["url"]}" rel="noopener">{e["org"]}</a>' if e["url"] else e["org"]
+        exp += (f'<article><h3>{t(e["poste"])}</h3><p class="org">{org}, {t(e["quand"])}. {t(e["type"])}</p>{liste(p, [e["points"][n] for n in e["accueil"]])}</article>\n')
     corps = f"""<div class="monde" data-pause="Pause" data-reprendre="{attr(t('Animer', 'Animate'))}" data-objet="{attr(t(', animations de la page', ', page animations'))}">
 <div class="hero" data-forme="portrait"><div class="cadre">
 <h1><span>Enzo</span> <span>Cerejo</span></h1>
@@ -234,9 +258,14 @@ def accueil(p):
 <h2>{t("L'essentiel", 'The essentials')}</h2>
 <dl class="criteres">{"".join(f"<div><dt>{t(k)}</dt><dd>{t(v)}</dd></div>" for k, v in C.CRITERES)}</dl>
 </div></div></div>
+<section class="panneau" id="parcours" data-forme="poste" data-cote="droite" aria-labelledby="t-parcours"><div class="cadre"><div class="texte-panneau">
+<h2 id="t-parcours">{t('Expérience', 'Experience')}</h2>
+<div class="postes">{exp}</div>
+{detail.format("#experience", t("Voir tout mon parcours", "See my full background"))}
+</div></div></section>
 <section id="projets" class="vitrines" aria-labelledby="t-projets"><h2 id="t-projets" class="cache">{t('Projets', 'Projects')}</h2>
 """
-    idees = f"""<article class="panneau" id="idees" data-forme="idee" data-cote="droite"><div class="cadre"><div class="texte-panneau">
+    idees = f"""<article class="panneau" id="idees" data-forme="idee" data-cote="gauche"><div class="cadre"><div class="texte-panneau">
 <h3>{t(C.IDEES['titre'])}</h3><p class="phrase">{t(C.IDEES['phrase'])}</p>{"".join(f"<p>{t(x)}</p>" for x in C.IDEES['txt'])}
 </div></div></article>
 """
@@ -244,7 +273,7 @@ def accueil(p):
         if ident == "feeleat":      # les projets faits avec l'IA suivent leur introduction
             corps += idees
         x = px[ident]
-        cote = ("droite", "gauche", "gauche", "droite")[n]
+        cote = ("gauche", "droite", "droite", "gauche")[n]
         site = x.get("lien")
         voir = f'<a class="bouton plein" href="{site[0]}" rel="noopener">{t("Ouvrir " + site[1], "Open " + site[1])}</a> ' if site else ""
         corps += f"""<article class="panneau" id="accueil-{ident}" data-forme="{ident}" data-cote="{cote}"><div class="cadre"><div class="texte-panneau">
@@ -258,15 +287,7 @@ def accueil(p):
 </div>
 """
 
-    # Après les projets : l'expérience, les compétences et les diplômes en quelques lignes ; tout le détail est dans parcours()
-    detail = f'<p class="suite"><a href="{p.lien("parcours")}{{}}">{{}}</a></p>'
-    exp = ""
-    for e in C.EXPERIENCES[:2]:
-        org = f'<a href="{e["url"]}" rel="noopener">{e["org"]}</a>' if e["url"] else e["org"]
-        exp += (f'<article class="ligne"><p class="quand">{t(e["quand"])}<span>{t(e["type"])}</span></p><div>'
-                f'<h3>{t(e["poste"])}</h3><p class="org">{org}, {t(e["detail"])}</p>{liste(p, e["points"][:3])}</div></article>\n')
-    corps += section("parcours", t("Expérience", "Experience"), exp + detail.format("#experience", t("Voir aussi mes stages chez Optymum Electronic et WI Informatique", "See also my placements at Optymum Electronic and WI Informatique")))
-
+    # Après les projets : les compétences et les diplômes en quelques lignes ; tout le détail est dans parcours()
     lignes = ""
     for c in C.COMPETENCES[:5]:
         pr = ", ".join(f'<a href="{p.lien("projets", "#" + k)}">{t(C.NOMS_COURTS[k])}</a>' for k in c["preuves"][:2])
@@ -280,7 +301,7 @@ def accueil(p):
     qs = "".join(f'<details name="ia" data-lit="{lit}"{" open" if n == 0 else ""}><summary>{t(q)}</summary><p>{t(rep)}</p></details>' for n, (q, rep, lit) in enumerate(C.QUESTIONS[i] for i in (0, 3, 4)))
     ia = f"""<section id="ia" aria-labelledby="t-ia"><div class="cadre">
 <h2 id="t-ia">{t("Ce qu'une IA lit de moi", 'What an AI reads about me')}</h2>
-<p class="accroche">{t("Un assistant IA ne voit pas les animations. Il lit le texte et les données structurées de la page. Les voici, avec les réponses qu'il doit y trouver.", "An AI assistant does not see the animations. It reads the text and the structured data behind the page. Here they are, with the answers it should find.")}</p>
+<p class="accroche">{t("Une IA ne voit pas les animations : elle lit le texte et les données de la page. Voici les réponses qu'elle doit y trouver.", "An AI does not see the animations: it reads the text and data of the page. Here are the answers it should find.")}</p>
 <div class="lecture" data-titre="{attr(t('Extrait des données de cette page', "Extract from this page's data"))}"><div class="questions">{qs}</div></div>
 <div class="essai"><h3>{t('Essayez avec votre assistant IA', 'Try it with your own AI assistant')}</h3>
 <p id="consigne">{t(C.CONSIGNE)}</p>
@@ -492,8 +513,8 @@ if __name__ == "__main__":
     for nom, faire in (("accueil", accueil), ("projets", projets), ("parcours", parcours), ("legal", legal)):
         for langue in ("fr", "en"):
             page = Page(nom, langue)
-            ecrire(page.chemin + "index.html", gabarit(page, faire(page)))
-    ecrire("llms.txt", llms())
+            ecrire(page.chemin + "index.html", relier(gabarit(page, faire(page))))
+    ecrire("llms.txt", re.sub(r"SOPARCO(?: SAS)?", lambda m: f"[{m[0]}]({SOPARCO})", llms()))
     ecrire("sitemap.xml", sitemap())
-    ecrire("outils/cv.html", cv())
+    ecrire("outils/cv.html", relier(cv()))
     ecrire("outils/partage.html", partage())

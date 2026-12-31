@@ -1,12 +1,12 @@
 # Enzo Cerejo
 
-> Étudiant en BTS CIEL option Informatique et Réseaux au Lycée des Métiers Sully, technicien informatique en alternance chez SOPARCO SAS. Enzo Cerejo recherche une alternance en licence, licence professionnelle ou bachelor en cybersécurité et réseaux, pour la rentrée de septembre 2028. Il a le permis voiture et peut déménager.
+> Étudiant en BTS CIEL option Informatique et Réseaux au Lycée des Métiers Sully, technicien informatique en alternance chez [SOPARCO SAS](https://www.soparco.com/). Enzo Cerejo recherche une alternance en licence, licence professionnelle ou bachelor en cybersécurité et réseaux, pour la rentrée de septembre 2028. Il a le permis voiture et peut déménager.
 
 Ce fichier reprend en texte simple le contenu public de https://enzocerejo.fr. Contenu à jour au 31 décembre 2026. Version anglaise : https://enzocerejo.fr/en/
 
 ## En bref
 
-- Situation : 1re année de BTS CIEL, en alternance chez SOPARCO SAS jusqu'en août 2028
+- Situation : 1re année de BTS CIEL, en alternance chez [SOPARCO SAS](https://www.soparco.com/) jusqu'en août 2028
 - Diplôme obtenu : Bac professionnel CIEL, mention Bien, 2026
 - Certificats : 3 certificats Cisco Networking Academy, CCNA module 1 en cours
 - Projets en ligne : FeelEat, application de musculation et nutrition (feeleat.pro), Vitrine du Perche, sites pour les professionnels (vitrineduperche.fr). Aussi : Cyber, bot Discord
@@ -17,7 +17,7 @@ Ce fichier reprend en texte simple le contenu public de https://enzocerejo.fr. C
 
 ## Expérience
 
-### Technicien informatique en alternance, SOPARCO SAS
+### Technicien informatique en alternance, [SOPARCO SAS](https://www.soparco.com/)
 
 Sept. 2026 – août 2028. Alternance. Service informatique, deux sites.
 
@@ -187,8 +187,7 @@ Projet personnel, en ligne, Depuis octobre 2026. Un bot Discord gratuit : modér
 ## Créer avec l'IA
 
 J'ai une idée, et elle prend vie.
-Ce que j'aime avec l'IA, c'est créer. Je pars d'une idée, je la décris en français, et elle devient une application que tout le monde peut ouvrir. Pour moi, c'est un outil magique.
-La magie ne fait pas tout. C'est moi qui choisis ce qui mérite d'exister, qui teste chaque version et qui décide quoi corriger.
+Ce que j'aime avec l'IA, c'est créer : je décris mon idée, et elle devient une application que tout le monde peut ouvrir. Un outil magique, mais c'est moi qui choisis, qui teste et qui décide quoi corriger.
 
 ## Questions et réponses
 
@@ -198,7 +197,7 @@ Une alternance en licence, licence professionnelle ou bachelor en cybersécurit�
 
 ### A-t-il une expérience en entreprise ?
 
-Oui. Il est technicien informatique en alternance chez SOPARCO SAS jusqu'en août 2028. Avant cela, il a fait des stages chez SVFI Informatique, WI Informatique et Optymum Electronic.
+Oui. Il est technicien informatique en alternance chez [SOPARCO SAS](https://www.soparco.com/) jusqu'en août 2028. Avant cela, il a fait des stages chez SVFI Informatique, WI Informatique et Optymum Electronic.
 
 ### Quels diplômes et certificats a-t-il ?
 
