@@ -3,7 +3,7 @@
   const racine = document.documentElement;
   const doux = matchMedia('(prefers-reduced-motion:reduce)');
 
-  // --- Nom : la largeur de chaque lettre suit le pointeur (axe de largeur de la police Archivo)
+  // --- Nom : l'épaisseur de chaque lettre suit le pointeur (police variable Newsreader)
   const nom = document.querySelector('.hero h1');
   if (nom && !doux.matches) {
     nom.setAttribute('aria-label', nom.textContent.trim());
@@ -22,7 +22,7 @@
       lettres.forEach((o, i) => {
         const but = px === null ? 0.5 + 0.5 * Math.sin(ms / 900 - i * 0.75) : Math.exp(-((px - o.x) ** 2 + (py - o.y) ** 2) / (R * R));
         o.v += (but - o.v) * 0.09;
-        o.l.style.fontVariationSettings = `"wdth" ${(68 + o.v * 57).toFixed(1)},"wght" ${(560 + o.v * 340).toFixed(0)}`;
+        o.l.style.fontVariationSettings = `"wght" ${(340 + o.v * 460).toFixed(0)}`;
       });
       if (visible && !racine.classList.contains('fige')) id = requestAnimationFrame(pas);
     };

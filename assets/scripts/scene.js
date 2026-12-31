@@ -109,7 +109,7 @@
     },
   };
 
-  // Portrait : la photo est tramée comme à l'imprimerie, chaque point de trame est une particule.
+  // Portrait : la photo est tramée comme à l'imprimerie, chaque point de trame est un petit carré, comme un pixel.
   // La taille du point (teinte négative) porte la lumière du visage.
   const portrait = (img) => {
     const G = Math.round(Math.sqrt(N / 0.52)), t = document.createElement('canvas');
@@ -175,7 +175,7 @@ void main(){
 }`;
   const FS = `
 precision mediump float;varying float c;varying float o;
-void main(){float l=length(gl_PointCoord-.5);float x=smoothstep(.5,.34,l)*o;gl_FragColor=vec4(mix(vec3(1.),vec3(1.,.47,.28),c)*x,x);}`;
+void main(){vec2 d=abs(gl_PointCoord-.5);float x=smoothstep(.5,.34,max(d.x,d.y)*1.12)*o;gl_FragColor=vec4(mix(vec3(1.),vec3(1.,.47,.28),c)*x,x);}`;
 
   const demarrer = (img) => {
     const toile = document.createElement('canvas');

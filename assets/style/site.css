@@ -1,6 +1,8 @@
-/* Portfolio d'Enzo Cerejo. Police Archivo (licence SIL OFL 1.1), hébergée ici : aucune requête vers Google. */
+/* Portfolio d'Enzo Cerejo. Polices Newsreader (titres) et Archivo (texte), licence SIL OFL 1.1, hébergées ici : aucune requête vers Google. */
 @font-face{font-family:"Archivo";font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(../polices/archivo-latin.woff2) format("woff2")}
+@font-face{font-family:"Newsreader";font-weight:200 800;font-display:swap;src:url(../polices/newsreader-latin.woff2) format("woff2")}
 :root{
+  --titre:"Newsreader",Georgia,"Times New Roman",serif;
   --encre:#070b1e; --gris:#4c5573; --bleu:#1a35f0; --nuit:#0b1ca8; --fond:#fff; --teinte:#eceffe; --trait:#c9cfee; --paquet:#ff7847;
   color-scheme:light;
 }
@@ -10,10 +12,11 @@ html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100
 body{margin:0;background:var(--fond);color:var(--encre);font:400 17px/1.6 "Archivo","Segoe UI",system-ui,sans-serif}
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
 ul,ol{padding:0}
+h1,h2,h3,.marque,.phrase{font-family:var(--titre)}
 h1,h2,h3{line-height:1.15;text-wrap:balance}
-h1{font-size:clamp(46px,7.6vw,96px);font-weight:750;font-stretch:112%;letter-spacing:-.03em;line-height:.95}
-h2{font-size:clamp(25px,2.6vw,32px);font-weight:700;font-stretch:108%;letter-spacing:-.012em}
-h3{font-size:20px;font-weight:680}
+h1{font-size:clamp(46px,7.6vw,96px);font-weight:700;letter-spacing:-.025em;line-height:.95}
+h2{font-size:clamp(25px,2.6vw,32px);font-weight:700;letter-spacing:-.015em}
+h3{font-size:21px;font-weight:700}
 a{color:var(--bleu);text-underline-offset:.18em;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--bleu);outline-offset:3px;border-radius:2px}
@@ -25,7 +28,7 @@ img{display:block;max-width:100%;height:auto}
 /* En-tête */
 .tete{position:sticky;top:0;z-index:5;background:var(--bleu);color:#fff}
 .tete .cadre{display:flex;align-items:center;gap:28px;min-height:64px}
-.marque{font-weight:750;font-stretch:108%;font-size:18px;color:#fff;text-decoration:none;white-space:nowrap}
+.marque{font-weight:750;font-size:20px;color:#fff;text-decoration:none;white-space:nowrap}
 .tete nav{margin-left:auto}
 .tete ul{display:flex;gap:26px;list-style:none}
 .tete li a,.langue{display:block;padding:8px 0;font-size:15.5px;color:#fff;text-decoration:none}
@@ -51,7 +54,7 @@ img{display:block;max-width:100%;height:auto}
 .monde .bouton.plein:hover{background:var(--encre);border-color:var(--encre);color:#fff}
 .hero{position:relative;min-height:calc(100svh - 64px);display:grid}
 .hero .cadre{width:100%;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-rows:1fr auto auto;gap:0 40px;padding-top:36px;padding-bottom:44px}
-.hero h1{position:relative;z-index:1;grid-area:1/1;align-self:center;font-size:clamp(76px,min(14vw,25vh),216px);line-height:.84;letter-spacing:-.045em;font-weight:760;font-stretch:96%;white-space:nowrap}
+.hero h1{position:relative;z-index:1;grid-area:1/1;align-self:center;font-size:clamp(76px,min(14.5vw,26vh),224px);line-height:.84;padding-bottom:.14em;letter-spacing:-.025em;font-weight:760;white-space:nowrap}
 .hero h1 span{display:block}
 .hero h1 i{font-style:normal}
 .portrait{grid-area:1/2/4/3;align-self:end;justify-self:center;width:min(100%,560px);margin-bottom:-44px;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.15) brightness(1.08);transition:opacity .7s}
@@ -65,7 +68,7 @@ img{display:block;max-width:100%;height:auto}
 .panneau .cadre{width:100%}
 .texte-panneau{max-width:540px}
 .avec-scene [data-cote=gauche] .texte-panneau{margin-left:auto}
-.panneau h2,.panneau h3{font-size:clamp(46px,6.4vw,92px);font-weight:780;line-height:.92;letter-spacing:-.035em;font-stretch:100%}
+.panneau h2,.panneau h3{font-size:clamp(46px,6.4vw,92px);font-weight:750;line-height:.94;letter-spacing:-.025em}
 .phrase{font-size:clamp(21px,2vw,27px);font-weight:600;line-height:1.25;margin:20px 0 14px;text-wrap:balance}
 .panneau p+p{margin-top:12px}
 .panneau .outils{color:#dfe4ff}
@@ -85,7 +88,7 @@ img{display:block;max-width:100%;height:auto}
 
 /* Ce qu'une IA lit */
 #ia{background:var(--encre);color:#fff;padding:120px 0}
-#ia h2{font-size:clamp(40px,6.6vw,94px);font-weight:780;line-height:.94;letter-spacing:-.035em;max-width:11em}
+#ia h2{font-size:clamp(40px,6.6vw,94px);font-weight:750;line-height:.96;letter-spacing:-.025em;max-width:11em}
 #ia .accroche{max-width:38em;margin:26px 0 52px}
 #ia+section{border-top:0}
 .lecture{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
@@ -110,10 +113,10 @@ img{display:block;max-width:100%;height:auto}
 #ia .bouton{border-color:#fff;color:#fff}
 #ia .bouton.plein,#ia .bouton:hover{background:#fff;color:var(--encre)}
 
-/* Titres dont la largeur s'ouvre en entrant dans l'écran */
+/* Titres qui prennent leur épaisseur en entrant dans l'écran */
 @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
-  @keyframes ouvrir{from{font-stretch:62%}to{font-stretch:108%}}
-  @keyframes ouvrir-grand{from{font-stretch:62%;letter-spacing:-.05em}to{font-stretch:112%;letter-spacing:-.035em}}
+  @keyframes ouvrir{from{font-weight:250}to{font-weight:700}}
+  @keyframes ouvrir-grand{from{font-weight:220;letter-spacing:-.045em}to{font-weight:750;letter-spacing:-.025em}}
   html:not(.fige) .colonnes>h2{animation:ouvrir linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
   html:not(.fige) #ia h2,html:not(.fige) .panneau h2,html:not(.fige) .panneau h3{animation:ouvrir-grand linear both;animation-timeline:view();animation-range:entry 0% cover 42%}
 }}

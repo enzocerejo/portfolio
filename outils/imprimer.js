@@ -28,7 +28,7 @@ const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascrip
   for (const [nom, t] of [['favicon', 64], ['apple-touch-icon', 180]]) {
     const p = await nav.newPage({ viewport: { width: t, height: t } });
     await p.goto(base + 'partage.html');
-    await p.setContent(`<link rel="stylesheet" href="${base}../assets/style/site.css"><body style="background:#1a35f0;color:#fff;display:grid;place-items:center;height:100vh;font-size:${t * 0.5}px;font-weight:780;font-stretch:104%;letter-spacing:-.04em;line-height:1">EC`);
+    await p.setContent(`<link rel="stylesheet" href="${base}../assets/style/site.css"><body style="background:#1a35f0;color:#fff;display:grid;place-items:center;height:100vh;font-size:${t * 0.5}px;font-family:var(--titre);font-weight:780;letter-spacing:-.03em;line-height:1">EC`);
     await p.evaluate(() => document.fonts.ready);
     await p.screenshot({ path: path.join(racine, `assets/images/${nom}.png`) });
   }
