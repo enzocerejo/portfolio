@@ -21,7 +21,7 @@ Ce dépôt contient le site **[enzocerejo.fr](https://enzocerejo.fr)** : le port
 
 | Dossier ou fichier | À quoi il sert, en langage courant |
 |---|---|
-| `index.html`, `projets/`, `mentions-legales/` | Les pages en français. Fabriquées par `outils/`, à ne pas modifier à la main. |
+| `index.html`, `projets/`, `parcours/`, `mentions-legales/` | Les pages en français. Fabriquées par `outils/`, à ne pas modifier à la main. |
 | `en/` | Les mêmes pages en anglais. |
 | `llms.txt` | Le profil complet en texte simple, pour les assistants IA. |
 | `outils/` | Le contenu du site et le script qui fabrique les pages et le CV. Non publié sur le site. |
@@ -64,6 +64,10 @@ Le nom de domaine (acheté chez OVH) renvoie vers GitHub Pages. GitHub envoie la
 ## Pourquoi un script fabrique les pages
 
 Le même fait (une date, un diplôme, un projet) apparaît sur la page française, la page anglaise, le CV, `llms.txt` et dans les données lues par les moteurs. Il est écrit une seule fois dans `outils/contenu.py`, et le script le recopie partout : `python3 outils/generer.py`, puis `node outils/imprimer.js`.
+
+## Pourquoi l'accueil est court
+
+L'accueil montre d'abord ce que les recruteurs et les écoles regardent en premier : ce que je recherche, puis « L'essentiel » (projet, entreprise, savoir-être, diplômes, technique), puis les projets. L'ordre vient d'une recherche du 31/12/2026 (étude Apec sur l'alternance, critères Parcoursup, France Travail, référentiel du BTS CIEL). Tout le détail est dans `parcours/` et `projets/`. Avant d'ajouter un texte à l'accueil, vérifier qu'il ne va pas plutôt dans ces pages.
 
 ## Les animations de l'accueil
 

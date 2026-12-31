@@ -220,6 +220,7 @@ Rugby : Sixième saison au RCPN, le club de Nogent-le-Rotrou, au poste de centre
 
 - [CV en PDF](https://enzocerejo.fr/CV_Enzo_Cerejo.pdf)
 - [Projets détaillés](https://enzocerejo.fr/projets/)
+- [Parcours détaillé](https://enzocerejo.fr/parcours/)
 - [Documentation du projet Cyber](https://enzocerejo.fr/cyberbot/)
 - [LinkedIn](https://www.linkedin.com/in/enzocerejo/)
 - [GitHub](https://github.com/enzocerejo)

@@ -325,10 +325,20 @@ SCHEMAS_EN = {
 # --- Accueil : une forme de la scène animée par étape ----------------------------
 # (projet, titre court) ; la forme porte le même nom que le projet dans assets/scripts/scene.js
 VITRINES = [
+    ("mini-batak-pro", ("Mini Batak Pro", "Mini Batak Pro"), ("Quatre zones, un pare‑feu, seulement les flux utiles.", "Four zones, one firewall, only the traffic that is needed.")),
+    ("sully26", ("Sully26", "Sully26"), ("Toute une entreprise à construire, serveur après serveur.", "A whole company to build, server after server.")),
     ("feeleat", ("FeelEat", "FeelEat"), ("L'IA regarde l'assiette et prépare la séance.", "The AI looks at the plate and plans the workout.")),
     ("vitrine-du-perche", ("Vitrine du Perche", "Vitrine du Perche"), ("Mettre les métiers du Perche en vitrine.", "A shop window for the trades of the Perche.")),
-    ("sully26", ("Sully26", "Sully26"), ("Toute une entreprise à construire, serveur après serveur.", "A whole company to build, server after server.")),
-    ("mini-batak-pro", ("Mini Batak Pro", "Mini Batak Pro"), ("Quatre zones, un pare‑feu, seulement les flux utiles.", "Four zones, one firewall, only the traffic that is needed.")),
+]
+
+# L'essentiel : les critères que les recruteurs et les écoles regardent en premier, dans leur ordre
+# (étude Apec 2025 sur l'alternance, Parcoursup, France Travail ; voir README)
+CRITERES = [
+    (("Mon projet", "My goal"), ("Me spécialiser en cybersécurité, toujours en alternance : dans ce domaine, l'expérience en entreprise est essentielle.", "To specialise in cybersecurity, still as a work-study student: in this field, company experience is essential.")),
+    (("En entreprise", "At work"), ("Technicien informatique en alternance chez SOPARCO SAS jusqu'en août 2028, après des stages chez SVFI et WI Informatique.", "Work-study IT technician at SOPARCO SAS until August 2028, after placements at SVFI and WI Informatique.")),
+    (("Avec les autres", "With others"), ("J'aide les utilisateurs des bureaux et des ateliers. Au rugby, je joue ma sixième saison dans le même club.", "I support office and workshop users. In rugby, I am playing my sixth season with the same club.")),
+    (("Diplômes", "Diplomas"), ("Bac pro CIEL mention Bien, BTS CIEL en cours, trois certificats Cisco.", "Vocational baccalaureate CIEL with honours, BTS CIEL in progress, three Cisco certificates.")),
+    (("Technique", "Technical skills"), ("VLAN, pare-feu, Active Directory, Proxmox, pratiqués en TP et dans un projet complet.", "VLANs, firewalls, Active Directory, Proxmox, practised in labs and in one complete project.")),
 ]
 
 # Son goût pour la création avec l'IA (formulé par Enzo le 31/12/2026 : « cet outil magique »)

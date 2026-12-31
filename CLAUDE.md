@@ -18,9 +18,10 @@ Avant d'explorer ce dépôt, lis d'abord `graphify-out/GRAPH_REPORT.md` : c'est 
 
 ## Pages fabriquées par un script
 
-- `index.html`, `projets/`, `mentions-legales/`, `en/`, `llms.txt` et `sitemap.xml` sont fabriqués : ne les modifie jamais à la main.
+- `index.html`, `projets/`, `parcours/`, `mentions-legales/`, `en/`, `llms.txt` et `sitemap.xml` sont fabriqués : ne les modifie jamais à la main.
 - Tout le contenu (français et anglais) est dans `outils/contenu.py`. Après une modification : mets à jour `MAJ` et `MAJ_TXT`, puis `python3 outils/generer.py` et `node outils/imprimer.js` (CV en PDF, une page, et image de partage).
 - Le contenu doit rester lisible sans JavaScript, et identique pour les visiteurs et les IA : pas de texte caché.
+- Accueil court : l'essentiel d'abord (`CRITERES`), le détail va dans `parcours/` ou `projets/`.
 - Accueil animé : chaque projet de `VITRINES` (`outils/contenu.py`) a une forme du même nom dans `assets/scripts/scene.js`.
 - Chaque fait vient d'Enzo ou du dépôt. N'en invente pas.
 

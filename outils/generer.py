@@ -17,7 +17,7 @@ RACINE = Path(__file__).resolve().parent.parent
 OUTILS = RACINE / "outils"
 S = C.SITE
 
-ADRESSES = {"accueil": ("", "en/"), "projets": ("projets/", "en/projects/"), "legal": ("mentions-legales/", "en/legal/")}
+ADRESSES = {"accueil": ("", "en/"), "projets": ("projets/", "en/projects/"), "parcours": ("parcours/", "en/background/"), "legal": ("mentions-legales/", "en/legal/")}
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; "
        "connect-src https://api.web3forms.com; form-action https://api.web3forms.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests")
 # Clé publique Web3Forms : elle remplace l'adresse e-mail, qui n'apparaît nulle part
@@ -127,6 +127,8 @@ def donnees(p):
             items.append({"@type": "ListItem", "position": n, "item": o})
         g = [{"@type": "CollectionPage", "@id": url, "url": url, "name": titre_page(p), "inLanguage": p.langue, "dateModified": C.MAJ, "author": moi,
               "mainEntity": {"@type": "ItemList", "numberOfItems": len(items), "itemListElement": items}}, personne(p)]
+    elif p.nom == "parcours":
+        g = [{"@type": "WebPage", "@id": url, "url": url, "name": titre_page(p), "inLanguage": p.langue, "dateModified": C.MAJ, "about": moi}, personne(p)]
     else:
         return ""
     return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": g}, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
@@ -136,6 +138,7 @@ def donnees(p):
 def titre_page(p):
     return p.brut({"accueil": ("Enzo Cerejo, BTS CIEL en alternance, réseaux et cybersécurité", "Enzo Cerejo, work-study BTS CIEL student, networks and cybersecurity"),
                    "projets": ("Projets d'Enzo Cerejo, réseaux, systèmes et cybersécurité", "Projects by Enzo Cerejo, networks, systems and cybersecurity"),
+                   "parcours": ("Parcours complet d'Enzo Cerejo, expérience, compétences et certificats", "Enzo Cerejo's full background, experience, skills and certificates"),
                    "legal": ("Mentions légales et confidentialité, Enzo Cerejo", "Legal notice and privacy, Enzo Cerejo")}[p.nom])
 
 
@@ -144,6 +147,8 @@ def description(p):
                                "Enzo Cerejo, BTS CIEL student and work-study IT technician at SOPARCO, France. Looking for a work-study bachelor's place in cybersecurity and networks, September 2028."),
                    "projets": ("Les projets d'Enzo Cerejo : application FeelEat, Vitrine du Perche, Sully26, infrastructure segmentée Mini Batak Pro, VLAN Cisco, pare-feu IPFire, Active Directory.",
                                "Projects by Enzo Cerejo: FeelEat app, Vitrine du Perche, Sully26, Mini Batak Pro segmented infrastructure, Cisco VLANs, IPFire firewall, Active Directory."),
+                   "parcours": ("Le parcours détaillé d'Enzo Cerejo : alternance chez SOPARCO, stages, compétences en réseaux, systèmes et cybersécurité, BTS CIEL, certificats Cisco, loisirs.",
+                                "Enzo Cerejo's background in detail: work-study at SOPARCO, placements, skills in networks, systems and cybersecurity, BTS CIEL, Cisco certificates, interests."),
                    "legal": ("Mentions légales et politique de confidentialité du portfolio d'Enzo Cerejo.", "Legal notice and privacy policy of Enzo Cerejo's portfolio.")}[p.nom])
 
 
@@ -225,30 +230,55 @@ def accueil(p):
 <section class="recherche" aria-labelledby="t-recherche"><h2 id="t-recherche">{t('Ce que je recherche', 'What I am looking for')}</h2>
 <p>{t(r['quoi'])}. {t(r['domaine'])}. {t(r['quand'])}.</p></section>
 </div></div>
+<div class="panneau" id="histoire" data-forme="reseau" data-cote="gauche"><div class="cadre"><div class="texte-panneau">
+<h2>{t("L'essentiel", 'The essentials')}</h2>
+<dl class="criteres">{"".join(f"<div><dt>{t(k)}</dt><dd>{t(v)}</dd></div>" for k, v in C.CRITERES)}</dl>
+</div></div></div>
 <section id="projets" class="vitrines" aria-labelledby="t-projets"><h2 id="t-projets" class="cache">{t('Projets', 'Projects')}</h2>
-<article class="panneau" id="idees" data-forme="idee" data-cote="gauche"><div class="cadre"><div class="texte-panneau">
+"""
+    idees = f"""<article class="panneau" id="idees" data-forme="idee" data-cote="droite"><div class="cadre"><div class="texte-panneau">
 <h3>{t(C.IDEES['titre'])}</h3><p class="phrase">{t(C.IDEES['phrase'])}</p>{"".join(f"<p>{t(x)}</p>" for x in C.IDEES['txt'])}
 </div></div></article>
 """
-    for n, (ident, nom, phrase) in enumerate(C.VITRINES, 1):
+    for n, (ident, nom, phrase) in enumerate(C.VITRINES):
+        if ident == "feeleat":      # les projets faits avec l'IA suivent leur introduction
+            corps += idees
         x = px[ident]
+        cote = ("droite", "gauche", "gauche", "droite")[n]
         site = x.get("lien")
         voir = f'<a class="bouton plein" href="{site[0]}" rel="noopener">{t("Ouvrir " + site[1], "Open " + site[1])}</a> ' if site else ""
-        corps += f"""<article class="panneau" id="accueil-{ident}" data-forme="{ident}" data-cote="{'droite' if n % 2 else 'gauche'}"><div class="cadre"><div class="texte-panneau">
-<h3>{t(nom)}</h3><p class="phrase">{t(phrase)}</p><p>{t(x['court'])}</p>
-<p class="outils">{t(x['cadre'])}. {escape(outils_txt(p, x['outils']))}</p>
+        corps += f"""<article class="panneau" id="accueil-{ident}" data-forme="{ident}" data-cote="{cote}"><div class="cadre"><div class="texte-panneau">
+<h3>{t(nom)}</h3><p class="phrase">{t(phrase)}</p><p class="outils">{t(x['cadre'])}. {escape(outils_txt(p, x['outils'][:4]))}</p>
 <p class="actions">{voir}<a class="bouton" href="{p.lien('projets', '#' + ident)}">{t('Lire le détail', 'Read more')}<span class="cache"> {t('sur ' + nom[0], 'about ' + nom[1])}</span></a></p>
 </div></div></article>
 """
-    vus = [i for i, _, _ in C.VITRINES]
-    corps += f"""<article class="panneau" data-forme="reseau" data-cote="droite"><div class="cadre"><div class="texte-panneau">
-<h3>{t('Et aussi', 'And also')}</h3><p class="phrase">{t("Des réseaux, des serveurs et des essais.", "Networks, servers and experiments.")}</p>
-<ul class="index">"""
-    corps += "".join(f'<li{" id=cyberbot" if x["id"] == "cyber" else ""}><a href="{p.lien("projets", "#" + x["id"])}">{t(x["nom"])}</a><span>{t(x["cadre"])}</span></li>' for x in C.PROJETS if x["id"] not in vus)
-    corps += "</ul>\n</div></div></article>\n</section>\n</div>\n"
+    corps += f"""<div class="cadre tous" id="cyberbot"><p>{t("Aussi : routage inter-VLAN, pare-feu, Active Directory, homelab et Cyber, un bot Discord.", "Also: inter-VLAN routing, firewalls, Active Directory, a homelab and Cyber, a Discord bot.")}</p>
+<p class="actions"><a class="bouton" href="{p.lien('projets')}">{t('Voir tous mes projets', 'See all my projects')}</a></p></div>
+</section>
+</div>
+"""
 
-    qs = "".join(f'<details name="ia" data-lit="{lit}"{" open" if n == 0 else ""}><summary>{t(q)}</summary><p>{t(rep)}</p></details>' for n, (q, rep, lit) in enumerate(C.QUESTIONS))
-    corps += f"""<section id="ia" aria-labelledby="t-ia"><div class="cadre">
+    # Après les projets : l'expérience, les compétences et les diplômes en quelques lignes ; tout le détail est dans parcours()
+    detail = f'<p class="suite"><a href="{p.lien("parcours")}{{}}">{{}}</a></p>'
+    exp = ""
+    for e in C.EXPERIENCES[:2]:
+        org = f'<a href="{e["url"]}" rel="noopener">{e["org"]}</a>' if e["url"] else e["org"]
+        exp += (f'<article class="ligne"><p class="quand">{t(e["quand"])}<span>{t(e["type"])}</span></p><div>'
+                f'<h3>{t(e["poste"])}</h3><p class="org">{org}, {t(e["detail"])}</p>{liste(p, e["points"][:3])}</div></article>\n')
+    corps += section("parcours", t("Expérience", "Experience"), exp + detail.format("#experience", t("Voir aussi mes stages chez Optymum Electronic et WI Informatique", "See also my placements at Optymum Electronic and WI Informatique")))
+
+    lignes = ""
+    for c in C.COMPETENCES[:5]:
+        pr = ", ".join(f'<a href="{p.lien("projets", "#" + k)}">{t(C.NOMS_COURTS[k])}</a>' for k in c["preuves"][:2])
+        lignes += f'<div><dt>{t(c["nom"])}</dt><dd>{escape(outils_txt(p, c["outils"]))}<span>{t(c["niveau"])}. {t("Vu dans", "Seen in")} {pr}</span></dd></div>'
+    corps += section("competences", t("Compétences", "Skills"), f'<dl class="fiche preuves">{lignes}</dl>' + detail.format("#competences", t("Voir le détail de chaque compétence", "See each skill in detail")), "teinte")
+
+    fo = "".join(f'<div><dt>{t(f["quand"])}</dt><dd><b>{t(f["nom"])}</b><span>{t(f["etat"])}. {t(f["org"])}</span></dd></div>' for f in C.FORMATIONS)
+    fo += f'<div><dt>{t("Certificats", "Certificates")}</dt><dd><b>{t("Cisco Networking Academy", "Cisco Networking Academy")}</b><span>{", ".join(t(c["nom"]) for c in C.CERTIFICATS)}</span></dd></div>'
+    corps += section("formation", t("Formation", "Education"), f'<dl class="fiche preuves">{fo}</dl>' + detail.format("#certifications", t("Voir les certificats", "See the certificates")))
+
+    qs = "".join(f'<details name="ia" data-lit="{lit}"{" open" if n == 0 else ""}><summary>{t(q)}</summary><p>{t(rep)}</p></details>' for n, (q, rep, lit) in enumerate(C.QUESTIONS[i] for i in (0, 3, 4)))
+    ia = f"""<section id="ia" aria-labelledby="t-ia"><div class="cadre">
 <h2 id="t-ia">{t("Ce qu'une IA lit de moi", 'What an AI reads about me')}</h2>
 <p class="accroche">{t("Un assistant IA ne voit pas les animations. Il lit le texte et les données structurées de la page. Les voici, avec les réponses qu'il doit y trouver.", "An AI assistant does not see the animations. It reads the text and the structured data behind the page. Here they are, with the answers it should find.")}</p>
 <div class="lecture" data-titre="{attr(t('Extrait des données de cette page', "Extract from this page's data"))}"><div class="questions">{qs}</div></div>
@@ -257,15 +287,27 @@ def accueil(p):
 <p class="actions"><button class="bouton plein" type="button" hidden data-copie="{attr(t('Consigne copiée', 'Prompt copied'))}" data-echec="{attr(t('Copie impossible, sélectionnez le texte', 'Copy failed, select the text'))}">{t('Copier la consigne', 'Copy the prompt')}</button> <a class="bouton" href="{S}/llms.txt">{t('Voir mon profil en texte simple', 'See my plain-text profile (in French)')}</a></p></div>
 </div></section>
 """
+    corps += ia
+    corps += section("contact", t("Contact", "Contact"), formulaire(p))
+    return corps
+
+
+def parcours(p):
+    """Le parcours en entier : ce que l'accueil résume."""
+    b, t = p.base, p.t
+    corps = f"""<div class="entete"><div class="cadre"><h1>{t('Parcours', 'Background')}</h1>
+<p class="accroche">{t("Tout le détail de mon expérience, de mes compétences et de mes diplômes.", "My experience, skills and diplomas in full.")}</p>
+<p class="actions"><a class="bouton plein" href="{b}{C.CV}">{t('Télécharger mon CV', 'Download my CV (in French)')}</a> <a class="bouton" href="{p.lien('accueil', '#contact')}">{t('Me contacter', 'Contact me')}</a></p></div></div>
+"""
     ess = '<dl class="fiche">' + "".join(f"<div><dt>{t(k)}</dt><dd>{t(v)}</dd></div>" for k, v in C.ESSENTIEL) + "</dl>"
-    corps += section("histoire", t("En bref", "At a glance"), ess)
+    corps += section("en-bref", t("En bref", "At a glance"), ess)
 
     exp = ""
     for e in C.EXPERIENCES:
         org = f'<a href="{e["url"]}" rel="noopener">{e["org"]}</a>' if e["url"] else e["org"]
         exp += (f'<article class="ligne"><p class="quand">{t(e["quand"])}<span>{t(e["type"])}</span></p><div>'
                 f'<h3>{t(e["poste"])}</h3><p class="org">{org}, {t(e["detail"])}</p>{liste(p, e["points"])}</div></article>\n')
-    corps += section("parcours", t("Expérience", "Experience"), exp)
+    corps += section("experience", t("Expérience", "Experience"), exp)
 
     lignes = ""
     for c in C.COMPETENCES:
@@ -289,7 +331,6 @@ def accueil(p):
     ap = "".join(f"<p>{t(x)}</p>" for x in C.PROPOS)
     ap += '<div class="deux">' + "".join(f"<div><h3>{t(k)}</h3><p>{t(v)}</p></div>" for k, v in C.LOISIRS) + "</div>"
     corps += section("a-propos", t("À propos", "About me"), ap, "teinte")
-    corps += section("contact", t("Contact", "Contact"), formulaire(p))
     return corps
 
 
@@ -387,7 +428,7 @@ def llms():
     for q, rep, _ in C.QUESTIONS:
         L += [f"### {b(q)}", "", b(rep), ""]
     L += ["## À propos", ""] + [b(x) for x in C.PROPOS] + [f"{b(k)} : {b(v)}" for k, v in C.LOISIRS]
-    L += ["", "## Liens", "", f"- [CV en PDF]({S}/{C.CV})", f"- [Projets détaillés]({S}/projets/)", f"- [Documentation du projet Cyber]({S}/cyberbot/)",
+    L += ["", "## Liens", "", f"- [CV en PDF]({S}/{C.CV})", f"- [Projets détaillés]({S}/projets/)", f"- [Parcours détaillé]({S}/parcours/)", f"- [Documentation du projet Cyber]({S}/cyberbot/)",
           f"- [LinkedIn]({C.LINKEDIN})", f"- [GitHub]({C.GITHUB})", f"- [Formulaire de contact]({S}/#contact)", ""]
     return "\n".join(L)
 
@@ -448,7 +489,7 @@ def partage():
 
 
 if __name__ == "__main__":
-    for nom, faire in (("accueil", accueil), ("projets", projets), ("legal", legal)):
+    for nom, faire in (("accueil", accueil), ("projets", projets), ("parcours", parcours), ("legal", legal)):
         for langue in ("fr", "en"):
             page = Page(nom, langue)
             ecrire(page.chemin + "index.html", gabarit(page, faire(page)))

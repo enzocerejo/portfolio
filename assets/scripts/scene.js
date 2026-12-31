@@ -237,7 +237,7 @@ void main(){float l=length(gl_PointCoord-.5);float x=smoothstep(.5,.34,l)*o;gl_F
       inclin.x += ((souris.x < 2 ? souris.x : 0) - inclin.x) * 0.05;
       inclin.y += ((souris.y < 2 ? souris.y : 0) - inclin.y) * 0.05;
       const ox = tourne(i) * (1 - k) + tourne(i + 1) * k;
-      const taille = etroit.matches ? Math.min(L * 0.36, H * 0.215) : Math.min(L * 0.175, H * 0.31) * (1 + port * 0.25);
+      const taille = etroit.matches ? Math.min(L * 0.36, H * 0.215) * (1 - port * 0.17) : Math.min(L * 0.175, H * 0.31) * (1 + port * 0.25);
       gl.uniform1f(U.m, m);
       gl.uniform1f(U.t, temps);
       gl.uniform1f(U.vif, pause ? 0 : 1);
@@ -245,7 +245,7 @@ void main(){float l=length(gl_PointCoord-.5);float x=smoothstep(.5,.34,l)*o;gl_F
       gl.uniform1f(U.entree, 1 - Math.pow(1 - entree, 3));
       gl.uniform1f(U.echelle, taille * 2 / H);
       gl.uniform2f(U.ecran, L / H, 1);
-      gl.uniform2f(U.dec, dec, etroit.matches ? 0.36 + port * (y / H * 2 + 0.2) : port * 0.02 - 0.03);
+      gl.uniform2f(U.dec, dec, etroit.matches ? 0.36 + port * (y / H * 2 + 0.265) : port * 0.02 - 0.03);
       gl.uniform2f(U.souris, souris.x, souris.y);
       gl.uniform2f(U.rot, ox + Math.sin(temps * 0.55) * (0.34 - port * 0.16) + inclin.x * 0.28, 0.2 * (1 - port) - inclin.y * 0.16);
       relier(A[0], T[i]); relier(A[1], T[i + 1]);
