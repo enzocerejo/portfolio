@@ -64,8 +64,8 @@ Avr. 2023. Stage, 1 semaine. Bellême.
 
 - Réseaux (pratiqué en TP) : Switchs et routeurs Cisco en ligne de commande (console, puis SSH) : VLAN, trunk, routage inter-VLAN, adressage IPv4 et sous-réseaux, diagnostic de connectivité. DNS, tunnel Cloudflare. Outils : Cisco IOS, Packet Tracer, VLAN, SSH, DNS. Vu dans : Routage inter-VLAN sur équipements Cisco ; Mini Batak Pro, infrastructure réseau segmentée ; Communication entre deux réseaux IP.
 - Cybersécurité (bases en TP) : Pare-feu IPFire à plusieurs zones (LAN, Wi-Fi, DMZ, WAN), règles limitées aux flux nécessaires, analyse des blocages dans les journaux. Le domaine dans lequel je veux me spécialiser. Outils : IPFire, DMZ, Filtrage, RGPD. Vu dans : Mini Batak Pro, infrastructure réseau segmentée ; Pare-feu IPFire : WAN, LAN et DMZ.
-- Systèmes (pratiqué en TP) : Windows Server : domaine Active Directory, utilisateurs, GPO, DHCP. Linux Debian : DHCP, administration en SSH, Node-RED et broker MQTT Mosquitto. Outils : Windows Server, Active Directory, Debian, DHCP, MQTT. Vu dans : Sully26, le système d'information d'une entreprise fictive ; Serveurs Windows et Linux : Active Directory et DHCP ; Mini Batak Pro, infrastructure réseau segmentée.
-- Virtualisation (pratiqué en TP) : Machines virtuelles sous Proxmox : pare-feu, serveur et postes de test, raccordés aux bons VLAN. Outils : Proxmox. Vu dans : Sully26, le système d'information d'une entreprise fictive ; Mini Batak Pro, infrastructure réseau segmentée ; Homelab personnel sous Proxmox.
+- Systèmes (pratiqué en TP) : Windows Server : domaine Active Directory, utilisateurs, GPO, DHCP. Linux Debian : DHCP, administration en SSH, Node-RED et broker MQTT Mosquitto. Outils : Windows Server, Active Directory, Debian, DHCP, MQTT. Vu dans : Sully26, mon carnet technique sur deux ans ; Serveurs Windows et Linux : Active Directory et DHCP ; Mini Batak Pro, infrastructure réseau segmentée.
+- Virtualisation (pratiqué en TP) : Machines virtuelles sous Proxmox : pare-feu, serveur et postes de test, raccordés aux bons VLAN. Outils : Proxmox. Vu dans : Sully26, mon carnet technique sur deux ans ; Mini Batak Pro, infrastructure réseau segmentée ; Homelab personnel sous Proxmox.
 - Support informatique (pratiqué en entreprise) : Assistance aux utilisateurs, installation et configuration de postes Windows, automatisation avec PowerShell et Winget, réparation de PC. Outils : Windows, PowerShell, Winget. Vu dans : Préparation et automatisation de postes Windows.
 - Électronique et programmation (bases) : Lecture de schémas, brasage en milieu industriel, algorithmique, C/C++ sur Arduino. Outils : C/C++, Arduino, Brasage.
 - Conduite de projet avec l'IA (pratiqué en projets personnels) : Définir le besoin, prioriser, tester chaque version, faire auditer la sécurité et décider quoi corriger. L'IA écrit le code de mes applications ; l'infrastructure, les choix et les vérifications sont de mon ressort. Outils : Claude, Gemini, GitHub. Vu dans : FeelEat, musculation et nutrition assistées par IA ; Vitrine du Perche, sites internet pour les professionnels.
@@ -99,16 +99,18 @@ Ma micro-entreprise, Depuis novembre 2026. Je crée des sites internet et des fi
 - Site : https://vitrineduperche.fr
 - Outils : HTML, CSS, JavaScript, Supabase, GitHub Actions
 
-### [Sully26, le système d'information d'une entreprise fictive](https://enzocerejo.fr/projets/#sully26)
+### [Sully26, mon carnet technique sur deux ans](https://enzocerejo.fr/projets/#sully26)
 
-Projet de BTS CIEL, en cours, Depuis novembre 2026. Construire, TP après TP, tout le système d'information d'une entreprise fictive : annuaire, stockage, web, pare-feu et téléphonie.
+Projet personnel, en cours, 2026 – 2028. Garder une trace précise de ce que j'apprends à faire en deux ans : chaque manipulation est notée étape par étape, avec ses captures et la raison de chaque réglage.
 
-- Fait : machines virtuelles Windows Server 2022 et Windows 10 créées sous Proxmox, serveur installé
-- En cours : domaine Active Directory, avec DNS, unités d'organisation, comptes et poste client
-- À venir : stockage TrueNAS, serveur FTP et web sécurisé, pare-feu IPFire, téléphonie FreePBX
-- Chaque étape est documentée avec ses captures ; l'IA m'aide à mettre en forme les comptes rendus
+- Créer une machine virtuelle serveur sous Proxmox : contrôleur VirtIO SCSI, agent QEMU, 2 cœurs, 4 Go de mémoire, disque de 50 Go
+- Installer Windows Server 2022 et charger un pilote de stockage pendant l'installation
+- Préparer un poste client Windows 10 sur le même réseau, avec du matériel émulé (disque IDE, carte Intel E1000) reconnu sans pilote
+- Prochaine étape : adresse IP fixe, puis domaine Active Directory et DNS
+- Ensuite : stockage TrueNAS, serveur FTP et web sécurisé, pare-feu IPFire, téléphonie FreePBX
+- Je fais les manipulations et les captures ; l'IA m'aide à les classer et à rédiger les explications
 - Problème résolu : L'installation de Windows Server ne voyait aucun disque : le contrôleur VirtIO SCSI n'est pas pris en charge d'origine. J'ai chargé son pilote depuis l'image VirtIO.
-- Outils : Proxmox, Windows Server 2022, Active Directory, DNS
+- Outils : Proxmox, VirtIO, Windows Server 2022, Windows 10
 
 ### [Mini Batak Pro, infrastructure réseau segmentée](https://enzocerejo.fr/projets/#mini-batak-pro)
 
@@ -204,7 +206,7 @@ Un bac professionnel CIEL, mention Bien, obtenu en 2026, et trois certificats Ci
 
 ### Quels projets a-t-il menés ?
 
-Deux projets créés avec l'IA sont en ligne : l'application FeelEat et le site Vitrine du Perche. En BTS, il construit Sully26, le système d'information d'une entreprise fictive. Au lycée, il a mené Mini Batak Pro, un réseau segmenté avec un pare-feu à quatre zones.
+Deux projets créés avec l'IA sont en ligne : l'application FeelEat et le site Vitrine du Perche. Avec Sully26, un projet personnel, il documente étape par étape ses compétences techniques pendant deux ans. Au lycée, il a mené Mini Batak Pro, un réseau segmenté avec un pare-feu à quatre zones.
 
 ### Écrit-il le code lui-même ?
 
