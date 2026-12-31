@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://enzocerejo.fr/</loc><lastmod>2026-11-12</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://enzocerejo.fr/</loc><lastmod>2026-12-31</lastmod><xhtml:link rel="alternate" hreflang="fr" href="https://enzocerejo.fr/"/><xhtml:link rel="alternate" hreflang="en" href="https://enzocerejo.fr/en/"/></url>
+  <url><loc>https://enzocerejo.fr/en/</loc><lastmod>2026-12-31</lastmod><xhtml:link rel="alternate" hreflang="fr" href="https://enzocerejo.fr/"/><xhtml:link rel="alternate" hreflang="en" href="https://enzocerejo.fr/en/"/></url>
+  <url><loc>https://enzocerejo.fr/projets/</loc><lastmod>2026-12-31</lastmod><xhtml:link rel="alternate" hreflang="fr" href="https://enzocerejo.fr/projets/"/><xhtml:link rel="alternate" hreflang="en" href="https://enzocerejo.fr/en/projects/"/></url>
+  <url><loc>https://enzocerejo.fr/en/projects/</loc><lastmod>2026-12-31</lastmod><xhtml:link rel="alternate" hreflang="fr" href="https://enzocerejo.fr/projets/"/><xhtml:link rel="alternate" hreflang="en" href="https://enzocerejo.fr/en/projects/"/></url>
+  <url><loc>https://enzocerejo.fr/mentions-legales/</loc><lastmod>2026-12-31</lastmod><xhtml:link rel="alternate" hreflang="fr" href="https://enzocerejo.fr/mentions-legales/"/><xhtml:link rel="alternate" hreflang="en" href="https://enzocerejo.fr/en/legal/"/></url>
+  <url><loc>https://enzocerejo.fr/en/legal/</loc><lastmod>2026-12-31</lastmod><xhtml:link rel="alternate" hreflang="fr" href="https://enzocerejo.fr/mentions-legales/"/><xhtml:link rel="alternate" hreflang="en" href="https://enzocerejo.fr/en/legal/"/></url>
   <url><loc>https://enzocerejo.fr/cyberbot/</loc><lastmod>2026-11-10</lastmod></url>
   <url><loc>https://enzocerejo.fr/cyberbot/en/</loc><lastmod>2026-11-10</lastmod></url>
 </urlset>

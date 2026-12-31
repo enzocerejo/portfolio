@@ -1,0 +1,7 @@
+body{width:1200px;height:630px;overflow:hidden}
+.haut{height:510px;background:var(--teinte);display:flex;justify-content:space-between;align-items:flex-end;padding:0 72px}
+.haut>div{align-self:center}
+.haut h1{font-size:128px}
+.haut p{font-size:29px;margin-top:26px}
+.haut img{width:480px;mix-blend-mode:multiply;filter:brightness(1.02)}
+.bas{height:120px;background:var(--bleu);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:0 72px;font-size:29px}

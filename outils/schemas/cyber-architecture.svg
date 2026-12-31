@@ -1,0 +1,29 @@
+<svg viewBox="0 0 1100 560" fill="none" font-family="Archivo, sans-serif" font-size="13">
+  <defs><marker id="cbar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1747c9"/></marker>
+  <marker id="cbag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#17754a"/></marker>
+  <marker id="cbay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8f5f00"/></marker></defs>
+  <rect x="740" y="22" width="340" height="356" rx="14" stroke="#1747c9" stroke-dasharray="6 5" opacity=".7"/>
+  <text x="760" y="46" fill="#51607a">Ma machine · PC, puis homelab</text>
+    <g><rect x="20" y="70" width="250" height="96" rx="10" fill="#ffffff" stroke="#1747c9"/><text x="40" y="104" fill="#0e1b33" font-size="15" font-weight="600">Membres Discord</text><text x="40" y="128" fill="#51607a">/help, /ticket, /quiz…</text><text x="40" y="148" fill="#51607a">sur leurs serveurs</text></g>
+  <g><rect x="20" y="250" width="250" height="96" rx="10" fill="#ffffff" stroke="#1747c9"/><text x="40" y="284" fill="#0e1b33" font-size="15" font-weight="600">Administrateurs</text><text x="40" y="308" fill="#51607a">ouvrent panel.cyberbot.fr</text><text x="40" y="328" fill="#51607a">en HTTPS</text></g>
+  <g><rect x="20" y="430" width="250" height="96" rx="10" fill="#ffffff" stroke="#1747c9"/><text x="40" y="464" fill="#0e1b33" font-size="15" font-weight="600">Visiteurs</text><text x="40" y="488" fill="#51607a">découvrent le bot</text><text x="40" y="508" fill="#51607a">sur cyberbot.fr</text></g>
+    <g><rect x="390" y="70" width="250" height="96" rx="10" fill="#ffffff" stroke="#1747c9"/><text x="410" y="104" fill="#0e1b33" font-size="15" font-weight="600">API Discord</text><text x="410" y="128" fill="#51607a">Gateway (WebSocket)</text><text x="410" y="148" fill="#51607a">+ OAuth2 pour le panel</text></g>
+  <g><rect x="390" y="250" width="250" height="96" rx="10" fill="#ffffff" stroke="#17754a"/><text x="410" y="284" fill="#0e1b33" font-size="15" font-weight="600">Cloudflare</text><text x="410" y="308" fill="#51607a">DNS de cyberbot.fr</text><text x="410" y="328" fill="#51607a">Tunnel sortant · HTTPS</text></g>
+  <g><rect x="390" y="430" width="250" height="96" rx="10" fill="#ffffff" stroke="#1747c9"/><text x="410" y="464" fill="#0e1b33" font-size="15" font-weight="600">GitHub Pages</text><text x="410" y="488" fill="#51607a">site vitrine, guide,</text><text x="410" y="508" fill="#51607a">pages légales</text></g>
+    <g><rect x="770" y="70" width="280" height="110" rx="10" fill="#eef2fb" stroke="#1747c9"/><text x="790" y="104" fill="#0e1b33" font-size="15" font-weight="700">Bot Cyber</text><text x="790" y="128" fill="#51607a">Node.js · discord.js</text><text x="790" y="148" fill="#51607a">61 commandes · FR / EN</text><text x="790" y="168" fill="#51607a">SQLite + sauvegardes</text></g>
+  <g><rect x="770" y="250" width="280" height="96" rx="10" fill="#eef2fb" stroke="#17754a"/><text x="790" y="284" fill="#0e1b33" font-size="15" font-weight="700">Panel web (Express)</text><text x="790" y="308" fill="#51607a">ouvert à tous via le tunnel</text><text x="790" y="328" fill="#51607a">écoute sur 127.0.0.1 (local)</text></g>
+  <path d="M910 180v70" stroke="#1747c9" stroke-width="1.6" stroke-dasharray="3 4"/>
+  <g><rect x="770" y="430" width="280" height="96" rx="10" fill="#ffffff" stroke="#8f5f00"/><text x="790" y="464" fill="#0e1b33" font-size="15" font-weight="600">Dépôt GitHub privé</text><text x="790" y="488" fill="#51607a">code du bot, jamais</text><text x="790" y="508" fill="#51607a">les secrets (.env)</text></g>
+    <path d="M270 118H384" stroke="#1747c9" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#cbar)"/>
+  <path d="M640 118H764" stroke="#1747c9" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#cbar)"/>
+  <path d="M270 298H384" stroke="#1747c9" stroke-width="2.2" marker-end="url(#cbar)"/>
+  <path d="M640 298H764" stroke="#17754a" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#cbag)"/>
+  <text x="646" y="318" fill="#17754a" font-size="11.5">tunnel chiffré</text>
+  <path d="M270 478H384" stroke="#1747c9" stroke-width="2.2" marker-end="url(#cbar)"/>
+  <path d="M910 430v-46" stroke="#8f5f00" stroke-width="2.2" marker-end="url(#cbay)"/>
+  <text x="920" y="412" fill="#8f5f00" font-size="11.5">git pull</text>
+    <g font-size="12"><path d="M20 548h26" stroke="#1747c9" stroke-width="2.4"/><text x="54" y="552" fill="#51607a">commandes slash</text>
+  <path d="M200 548h26" stroke="#17754a" stroke-width="2.4"/><text x="234" y="552" fill="#51607a">tunnel chiffré (aucun port ouvert)</text>
+  <path d="M500 548h26" stroke="#8f5f00" stroke-width="2.4"/><text x="534" y="552" fill="#51607a">déploiement du code</text>
+  <path d="M700 548h26" stroke="#1747c9" stroke-width="2.4"/><text x="734" y="552" fill="#51607a">site public</text></g>
+</svg>
