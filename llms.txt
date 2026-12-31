@@ -1,6 +1,6 @@
 # Enzo Cerejo
 
-> Étudiant en BTS CIEL option Informatique et Réseaux au Lycée des Métiers Sully, technicien informatique en alternance chez SOPARCO SAS. Enzo Cerejo recherche une alternance en licence, licence professionnelle ou bachelor en cybersécurité et réseaux, pour la rentrée de septembre 2028.
+> Étudiant en BTS CIEL option Informatique et Réseaux au Lycée des Métiers Sully, technicien informatique en alternance chez SOPARCO SAS. Enzo Cerejo recherche une alternance en licence, licence professionnelle ou bachelor en cybersécurité et réseaux, pour la rentrée de septembre 2028. Il a le permis voiture et peut déménager.
 
 Ce fichier reprend en texte simple le contenu public de https://enzocerejo.fr. Contenu à jour au 31 décembre 2026. Version anglaise : https://enzocerejo.fr/en/
 
@@ -11,8 +11,9 @@ Ce fichier reprend en texte simple le contenu public de https://enzocerejo.fr. C
 - Certificats : 3 certificats Cisco Networking Academy, CCNA module 1 en cours
 - Projets en ligne : FeelEat, application de musculation et nutrition (feeleat.pro), Vitrine du Perche, sites pour les professionnels (vitrineduperche.fr). Aussi : Cyber, bot Discord
 - Langues : Français natif, anglais B1
+- Mobilité : Permis voiture, prêt à déménager pour l'école et l'entreprise
 - Localisation : Sablons-sur-Huisne, Orne (61), à 10 km de Nogent-le-Rotrou
-- Recherche : Une alternance en licence, licence pro ou bachelor, cybersécurité et réseaux, rentrée de septembre 2028, après le BTS
+- Recherche : Une alternance en licence, licence pro ou bachelor, cybersécurité et réseaux, rentrée de septembre 2028, après le BTS. Permis voiture, prêt à déménager pour l'école et l'entreprise
 
 ## Expérience
 

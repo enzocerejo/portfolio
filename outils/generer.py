@@ -228,7 +228,7 @@ def accueil(p):
 <div class="intro"><p class="accroche">{t(C.ACCROCHE)}</p>
 <p class="actions"><a class="bouton plein" href="{b}{C.CV}">{t('Télécharger mon CV', 'Download my CV (in French)')}</a> <a class="bouton" href="#contact">{t('Me contacter', 'Contact me')}</a></p></div>
 <section class="recherche" aria-labelledby="t-recherche"><h2 id="t-recherche">{t('Ce que je recherche', 'What I am looking for')}</h2>
-<p>{t(r['quoi'])}. {t(r['domaine'])}. {t(r['quand'])}.</p></section>
+<p>{t(r['quoi'])}. {t(r['domaine'])}. {t(r['quand'])}. {t(r['mobilite'])}.</p></section>
 </div></div>
 <div class="panneau" id="histoire" data-forme="reseau" data-cote="gauche"><div class="cadre"><div class="texte-panneau">
 <h2>{t("L'essentiel", 'The essentials')}</h2>
@@ -405,7 +405,7 @@ def llms():
     L = ["# Enzo Cerejo", "", "> " + b(C.ACCROCHE) + " " + b(C.RECHERCHE["phrase"]), "",
          f"Ce fichier reprend en texte simple le contenu public de {S}. Contenu à jour au {b(C.MAJ_TXT)}. Version anglaise : {S}/en/", "", "## En bref", ""]
     L += [f"- {b(k)} : {b(v)}" for k, v in C.ESSENTIEL]
-    L += [f"- Recherche : {b(C.RECHERCHE['quoi'])}, {bas(C.RECHERCHE['domaine'])}, {bas(C.RECHERCHE['quand'])}", "", "## Expérience", ""]
+    L += [f"- Recherche : {b(C.RECHERCHE['quoi'])}, {bas(C.RECHERCHE['domaine'])}, {bas(C.RECHERCHE['quand'])}. {b(C.RECHERCHE['mobilite'])}", "", "## Expérience", ""]
     for e in C.EXPERIENCES:
         L += [f"### {b(e['poste'])}, {e['org']}", "", f"{b(e['quand'])}. {b(e['type'])}. {b(e['detail'])[0].upper() + b(e['detail'])[1:]}.", ""] + [f"- {b(x)}" for x in e["points"]] + [""]
     L += ["## Formation", ""] + [f"- {b(f['nom'])}, {b(f['quand'])}, {bas(f['etat'])}. {b(f['org'])}. {b(f['txt'])}" for f in C.FORMATIONS]
@@ -477,7 +477,7 @@ def cv():
 <header><div><h1>Enzo Cerejo</h1><p class="t">{t(C.TITRE)}</p>
 <p>Sablons-sur-Huisne, Orne (61)<br>Portfolio et formulaire de contact : <a href="{S}/">enzocerejo.fr</a><br>LinkedIn : <a href="{C.LINKEDIN}">linkedin.com/in/enzocerejo</a>, GitHub : <a href="{C.GITHUB}">github.com/enzocerejo</a></p></div>
 <img src="../assets/images/portrait-enzo-cerejo.webp" alt="Portrait d'Enzo Cerejo"></header>
-<p class="r"><b>Je recherche</b> une alternance en licence, licence professionnelle ou bachelor en cybersécurité et réseaux, pour la rentrée de septembre 2028.</p>
+<p class="r"><b>Je recherche</b> une alternance en licence, licence professionnelle ou bachelor en cybersécurité et réseaux, pour la rentrée de septembre 2028. {t(C.RECHERCHE['mobilite'])}.</p>
 {bloc("Expérience", exp)}{bloc("Formation", fo)}{bloc("Projets", pr)}{bloc("Compétences", co)}{bloc("Certifications", ce)}{bloc("Langues et loisirs", di)}
 </body></html>"""
 

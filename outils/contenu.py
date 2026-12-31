@@ -24,8 +24,9 @@ RECHERCHE = {
     "quoi": ("Une alternance en licence, licence pro ou bachelor", "A work-study place on a bachelor's or professional bachelor's degree"),
     "domaine": ("Cybersécurité et réseaux", "Cybersecurity and networks"),
     "quand": ("Rentrée de septembre 2028, après le BTS", "Starting September 2028, after the BTS"),
-    "phrase": ("Enzo Cerejo recherche une alternance en licence, licence professionnelle ou bachelor en cybersécurité et réseaux, pour la rentrée de septembre 2028.",
-               "Enzo Cerejo is looking for a work-study place on a bachelor's or professional bachelor's degree in cybersecurity and networks, starting in September 2028."),
+    "mobilite": ("Permis voiture, prêt à déménager pour l'école et l'entreprise", "Driving licence, ready to relocate for the school and the company"),
+    "phrase": ("Enzo Cerejo recherche une alternance en licence, licence professionnelle ou bachelor en cybersécurité et réseaux, pour la rentrée de septembre 2028. Il a le permis voiture et peut déménager.",
+               "Enzo Cerejo is looking for a work-study place on a bachelor's or professional bachelor's degree in cybersecurity and networks, starting in September 2028. He has a driving licence and can relocate."),
 }
 
 ESSENTIEL = [
@@ -34,6 +35,7 @@ ESSENTIEL = [
     (("Certificats", "Certificates"), ("3 certificats Cisco Networking Academy, CCNA module 1 en cours", "3 Cisco Networking Academy certificates, CCNA module 1 in progress")),
     (("Projets en ligne", "Live projects"), ("FeelEat, application de musculation et nutrition (feeleat.pro), Vitrine du Perche, sites pour les professionnels (vitrineduperche.fr). Aussi : Cyber, bot Discord", "FeelEat, a strength training and nutrition app (feeleat.pro), Vitrine du Perche, websites for local businesses (vitrineduperche.fr). Also: Cyber, a Discord bot")),
     (("Langues", "Languages"), ("Français natif, anglais B1", "French (native), English B1")),
+    (("Mobilité", "Mobility"), RECHERCHE["mobilite"]),
     (("Localisation", "Location"), ("Sablons-sur-Huisne, Orne (61), à 10 km de Nogent-le-Rotrou", "Sablons-sur-Huisne, Orne, France, 10 km from Nogent-le-Rotrou")),
 ]
 
