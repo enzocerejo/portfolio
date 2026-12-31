@@ -49,6 +49,25 @@ class Page:
         return (self.base + cible or "./") + ancre
 
 
+SOPARCO = next(e["url"] for e in C.EXPERIENCES if "SOPARCO" in e["org"])
+
+
+def relier(html):
+    """Met le lien vers SOPARCO sur chaque mention visible, sauf dans un lien, un titre d'onglet ou un script."""
+    sortie, ferme = [], None
+    for bout in re.split(r"(<[^>]*>)", html):
+        if bout.startswith("<"):
+            nom = re.match(r"</?([a-z0-9]*)", bout)[1]
+            if ferme is None and nom in ("a", "script", "style", "title", "option", "button", "summary") and bout[1] != "/":
+                ferme = nom
+            elif nom == ferme and bout[1] == "/":
+                ferme = None
+        elif ferme is None:
+            bout = re.sub(r"SOPARCO(?: SAS)?", lambda m: f'<a href="{SOPARCO}" rel="noopener">{m[0]}</a>', bout)
+        sortie.append(bout)
+    return "".join(sortie)
+
+
 def attr(v):
     return escape(v, quote=True)
 
@@ -492,8 +511,8 @@ if __name__ == "__main__":
     for nom, faire in (("accueil", accueil), ("projets", projets), ("parcours", parcours), ("legal", legal)):
         for langue in ("fr", "en"):
             page = Page(nom, langue)
-            ecrire(page.chemin + "index.html", gabarit(page, faire(page)))
-    ecrire("llms.txt", llms())
+            ecrire(page.chemin + "index.html", relier(gabarit(page, faire(page))))
+    ecrire("llms.txt", re.sub(r"SOPARCO(?: SAS)?", lambda m: f"[{m[0]}]({SOPARCO})", llms()))
     ecrire("sitemap.xml", sitemap())
-    ecrire("outils/cv.html", cv())
+    ecrire("outils/cv.html", relier(cv()))
     ecrire("outils/partage.html", partage())

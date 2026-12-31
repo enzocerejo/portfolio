@@ -1,12 +1,12 @@
 # Enzo Cerejo
 
-> Étudiant en BTS CIEL option Informatique et Réseaux au Lycée des Métiers Sully, technicien informatique en alternance chez SOPARCO SAS. Enzo Cerejo recherche une alternance en licence, licence professionnelle ou bachelor en cybersécurité et réseaux, pour la rentrée de septembre 2028. Il a le permis voiture et peut déménager.
+> Étudiant en BTS CIEL option Informatique et Réseaux au Lycée des Métiers Sully, technicien informatique en alternance chez [SOPARCO SAS](https://www.soparco.com/). Enzo Cerejo recherche une alternance en licence, licence professionnelle ou bachelor en cybersécurité et réseaux, pour la rentrée de septembre 2028. Il a le permis voiture et peut déménager.
 
 Ce fichier reprend en texte simple le contenu public de https://enzocerejo.fr. Contenu à jour au 31 décembre 2026. Version anglaise : https://enzocerejo.fr/en/
 
 ## En bref
 
-- Situation : 1re année de BTS CIEL, en alternance chez SOPARCO SAS jusqu'en août 2028
+- Situation : 1re année de BTS CIEL, en alternance chez [SOPARCO SAS](https://www.soparco.com/) jusqu'en août 2028
 - Diplôme obtenu : Bac professionnel CIEL, mention Bien, 2026
 - Certificats : 3 certificats Cisco Networking Academy, CCNA module 1 en cours
 - Projets en ligne : FeelEat, application de musculation et nutrition (feeleat.pro), Vitrine du Perche, sites pour les professionnels (vitrineduperche.fr). Aussi : Cyber, bot Discord
@@ -17,7 +17,7 @@ Ce fichier reprend en texte simple le contenu public de https://enzocerejo.fr. C
 
 ## Expérience
 
-### Technicien informatique en alternance, SOPARCO SAS
+### Technicien informatique en alternance, [SOPARCO SAS](https://www.soparco.com/)
 
 Sept. 2026 – août 2028. Alternance. Service informatique, deux sites.
 
@@ -198,7 +198,7 @@ Une alternance en licence, licence professionnelle ou bachelor en cybersécurit�
 
 ### A-t-il une expérience en entreprise ?
 
-Oui. Il est technicien informatique en alternance chez SOPARCO SAS jusqu'en août 2028. Avant cela, il a fait des stages chez SVFI Informatique, WI Informatique et Optymum Electronic.
+Oui. Il est technicien informatique en alternance chez [SOPARCO SAS](https://www.soparco.com/) jusqu'en août 2028. Avant cela, il a fait des stages chez SVFI Informatique, WI Informatique et Optymum Electronic.
 
 ### Quels diplômes et certificats a-t-il ?
 

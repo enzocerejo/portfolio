@@ -48,6 +48,7 @@ img{display:block;max-width:100%;height:auto}
 .cache{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .monde{position:relative;background:var(--bleu);color:#fff;overflow:clip}
 .scene{position:sticky;top:0;display:block;width:100%;height:100vh;height:100lvh;margin-bottom:-100vh;margin-bottom:-100lvh;pointer-events:none}
+.monde a:not(.bouton){color:inherit}
 .monde .bouton{border-color:#fff;color:#fff}
 .monde .bouton:hover{background:#fff;color:var(--bleu)}
 .monde .bouton.plein{background:#fff;color:var(--bleu)}
