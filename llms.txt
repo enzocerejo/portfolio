@@ -1,0 +1,230 @@
+# Enzo Cerejo
+
+> Étudiant en BTS CIEL option Informatique et Réseaux au Lycée des Métiers Sully, technicien informatique en alternance chez SOPARCO SAS. Enzo Cerejo recherche une alternance en licence, licence professionnelle ou bachelor en cybersécurité et réseaux, pour la rentrée de septembre 2028. Il a le permis voiture et peut déménager.
+
+Ce fichier reprend en texte simple le contenu public de https://enzocerejo.fr. Contenu à jour au 31 décembre 2026. Version anglaise : https://enzocerejo.fr/en/
+
+## En bref
+
+- Situation : 1re année de BTS CIEL, en alternance chez SOPARCO SAS jusqu'en août 2028
+- Diplôme obtenu : Bac professionnel CIEL, mention Bien, 2026
+- Certificats : 3 certificats Cisco Networking Academy, CCNA module 1 en cours
+- Projets en ligne : FeelEat, application de musculation et nutrition (feeleat.pro), Vitrine du Perche, sites pour les professionnels (vitrineduperche.fr). Aussi : Cyber, bot Discord
+- Langues : Français natif, anglais B1
+- Mobilité : Permis voiture, prêt à déménager pour l'école et l'entreprise
+- Localisation : Sablons-sur-Huisne, Orne (61), à 10 km de Nogent-le-Rotrou
+- Recherche : Une alternance en licence, licence pro ou bachelor, cybersécurité et réseaux, rentrée de septembre 2028, après le BTS. Permis voiture, prêt à déménager pour l'école et l'entreprise
+
+## Expérience
+
+### Technicien informatique en alternance, SOPARCO SAS
+
+Sept. 2026 – août 2028. Alternance. Service informatique, deux sites.
+
+- Assistance aux utilisateurs des bureaux et des ateliers : résolution de problèmes et besoins matériels courants
+- Interventions liées au réseau
+- Dépannage des terminaux de machines et des imprimantes d'étiquettes connectés au réseau
+- À venir : connexion Wi-Fi de terminaux et d'imprimantes, puis baie informatique et équipements d'un nouveau bâtiment
+
+### Technicien informatique, SVFI Informatique
+
+Nov. 2024 – avr. 2025. Stage, 2 × 1 mois. Bretoncelles.
+
+- Installations de logiciels automatisées avec PowerShell et Winget
+- Préparation de postes Windows 10 pour les clients
+- Sensibilisation à la cybersécurité
+
+### Sous-traitance électronique, Optymum Electronic
+
+2023. Stages, 2 × 3 semaines, et intérim, 5 semaines. Berd'huis.
+
+- Brasage et manipulation de composants en milieu industriel
+- Respect des procédures de production, travail en équipe
+
+### Technicien vendeur informatique, WI Informatique
+
+Avr. 2023. Stage, 1 semaine. Bellême.
+
+- Accueil et conseil des clients, réparation d'ordinateurs, interventions sur site
+
+## Formation
+
+- BTS CIEL, option A : Informatique et Réseaux, 2026 – 2028, en cours. Lycée des Métiers Sully, Nogent-le-Rotrou, en alternance. Réseaux, systèmes, virtualisation, cybersécurité et développement, avec des TP sur équipements Cisco.
+- Bac professionnel CIEL, 2023 – 2026, obtenu, mention Bien. Lycée des Métiers Sully, Nogent-le-Rotrou, section européenne anglais. Cybersécurité, informatique et réseaux, électronique. 14,5/20 de moyenne au dernier semestre. Projet de terminale : Mini Batak Pro.
+
+## Certifications
+
+- Networking Basics, Cisco Networking Academy, 24 septembre 2026 : [certificat](https://enzocerejo.fr/assets/certificats/certificat-networking-basics.jpg)
+- Getting Started with Cisco Packet Tracer, Cisco Networking Academy, 12 janvier 2026 : [certificat](https://enzocerejo.fr/assets/certificats/certificat-packet-tracer.jpg)
+- Introduction à la cybersécurité, Cisco Networking Academy, 6 mars 2025 : [certificat](https://enzocerejo.fr/assets/certificats/certificat-intro-cybersecurite.jpg)
+- CCNA, module 1 : Formation Cisco en cours sur Netacad
+- PIX, 425 points : Certification numérique, niveau Indépendant 2, 2026
+
+## Compétences
+
+- Réseaux (pratiqué en TP) : Switchs et routeurs Cisco en ligne de commande (console, puis SSH) : VLAN, trunk, routage inter-VLAN, adressage IPv4 et sous-réseaux, diagnostic de connectivité. DNS, tunnel Cloudflare. Outils : Cisco IOS, Packet Tracer, VLAN, SSH, DNS. Vu dans : Routage inter-VLAN sur équipements Cisco ; Mini Batak Pro, infrastructure réseau segmentée ; Communication entre deux réseaux IP.
+- Cybersécurité (bases en TP) : Pare-feu IPFire à plusieurs zones (LAN, Wi-Fi, DMZ, WAN), règles limitées aux flux nécessaires, analyse des blocages dans les journaux. Le domaine dans lequel je veux me spécialiser. Outils : IPFire, DMZ, Filtrage, RGPD. Vu dans : Mini Batak Pro, infrastructure réseau segmentée ; Pare-feu IPFire : WAN, LAN et DMZ.
+- Systèmes (pratiqué en TP) : Windows Server : domaine Active Directory, utilisateurs, GPO, DHCP. Linux Debian : DHCP, administration en SSH, Node-RED et broker MQTT Mosquitto. Outils : Windows Server, Active Directory, Debian, DHCP, MQTT. Vu dans : Sully26, mon carnet technique sur deux ans ; Serveurs Windows et Linux : Active Directory et DHCP ; Mini Batak Pro, infrastructure réseau segmentée.
+- Virtualisation (pratiqué en TP) : Machines virtuelles sous Proxmox : pare-feu, serveur et postes de test, raccordés aux bons VLAN. Outils : Proxmox. Vu dans : Sully26, mon carnet technique sur deux ans ; Mini Batak Pro, infrastructure réseau segmentée ; Homelab personnel sous Proxmox.
+- Support informatique (pratiqué en entreprise) : Assistance aux utilisateurs, installation et configuration de postes Windows, automatisation avec PowerShell et Winget, réparation de PC. Outils : Windows, PowerShell, Winget. Vu dans : Préparation et automatisation de postes Windows.
+- Électronique et programmation (bases) : Lecture de schémas, brasage en milieu industriel, algorithmique, C/C++ sur Arduino. Outils : C/C++, Arduino, Brasage.
+- Conduite de projet avec l'IA (pratiqué en projets personnels) : Définir le besoin, prioriser, tester chaque version, faire auditer la sécurité et décider quoi corriger. L'IA écrit le code de mes applications ; l'infrastructure, les choix et les vérifications sont de mon ressort. Outils : Claude, Gemini, GitHub. Vu dans : FeelEat, musculation et nutrition assistées par IA ; Vitrine du Perche, sites internet pour les professionnels.
+
+## Projets
+
+### [FeelEat, musculation et nutrition assistées par IA](https://enzocerejo.fr/projets/#feeleat)
+
+Projet personnel, en ligne, Depuis décembre 2026. Une application web gratuite pour suivre ses séances et ses repas. L'IA estime les macros d'un plat à partir d'une photo et compose des séances sur mesure.
+
+- Analyse d'un repas par photo ou par description, avec l'IA Gemini
+- Séances guidées avec surcharge progressive, temps de repos conseillé et suivi des charges
+- Scan de codes-barres relié à la base Open Food Facts
+- Classement de force selon la formule DOTS et duels en direct entre amis
+- Fonctionnement hors ligne, puis synchronisation avec Supabase
+- Mise en ligne automatique, bloquée si un test ou un contrôle de sécurité échoue
+- Problème résolu : Les fonctions IA étaient indisponibles. Quatre causes se cachaient l'une derrière l'autre : session expirée, droits manquants dans la base, mauvais routage vers le modèle, puis crédits de l'API épuisés.
+- Résultat : Application en ligne, réservée aux 18 ans et plus. Le code est écrit avec l'IA.
+- Site : https://feeleat.pro
+- Outils : JavaScript, Supabase, PostgreSQL, Gemini, GitHub Actions, Playwright
+
+### [Vitrine du Perche, sites internet pour les professionnels](https://enzocerejo.fr/projets/#vitrine-du-perche)
+
+Ma micro-entreprise, Depuis novembre 2026. Je crée des sites internet et des fiches Google pour les artisans, commerces, restaurants et gîtes, depuis le Perche.
+
+- Site de l'activité, avec quatre exemples à essayer : artisan, commerce, restaurant et gîte
+- Offres, conditions de vente, mentions légales et politique de confidentialité
+- Espace client relié à Supabase
+- Mise en ligne automatique après des tests de sécurité
+- Résultat : Site en ligne. Le code est écrit avec l'IA Claude ; je m'occupe de l'offre, des échanges et des choix.
+- Site : https://vitrineduperche.fr
+- Outils : HTML, CSS, JavaScript, Supabase, GitHub Actions
+
+### [Sully26, mon carnet technique sur deux ans](https://enzocerejo.fr/projets/#sully26)
+
+Projet personnel, en cours, 2026 – 2028. Garder une trace précise de ce que j'apprends à faire en deux ans : chaque manipulation est notée étape par étape, avec ses captures et la raison de chaque réglage.
+
+- Créer une machine virtuelle serveur sous Proxmox : contrôleur VirtIO SCSI, agent QEMU, 2 cœurs, 4 Go de mémoire, disque de 50 Go
+- Installer Windows Server 2022 et charger un pilote de stockage pendant l'installation
+- Préparer un poste client Windows 10 sur le même réseau, avec du matériel émulé (disque IDE, carte Intel E1000) reconnu sans pilote
+- Prochaine étape : adresse IP fixe, puis domaine Active Directory et DNS
+- Ensuite : stockage TrueNAS, serveur FTP et web sécurisé, pare-feu IPFire, téléphonie FreePBX
+- Je fais les manipulations et les captures ; l'IA m'aide à les classer et à rédiger les explications
+- Problème résolu : L'installation de Windows Server ne voyait aucun disque : le contrôleur VirtIO SCSI n'est pas pris en charge d'origine. J'ai chargé son pilote depuis l'image VirtIO.
+- Outils : Proxmox, VirtIO, Windows Server 2022, Windows 10
+
+### [Mini Batak Pro, infrastructure réseau segmentée](https://enzocerejo.fr/projets/#mini-batak-pro)
+
+Projet de terminale, bac pro CIEL, Mars – juin 2026. Transmettre les données d'un objet connecté ESP32-S3 vers un serveur Node-RED, à travers un réseau segmenté et un pare-feu à quatre zones.
+
+- Plan d'adressage et réseau de base sur Packet Tracer : deux switchs, quatre PC
+- Switchs Cisco administrés en SSH, VLAN 10 et 20, liaison trunk
+- Machines virtuelles sous Proxmox et pare-feu IPFire à quatre zones
+- Serveur Node-RED et broker MQTT Mosquitto placés en DMZ
+- Règles limitées aux flux nécessaires : SSH, Node-RED, MQTT, HTTPS, NTP
+- Problème résolu : Une publication MQTT depuis la zone Wi-Fi échouait. J'ai repéré le flux TCP 1883 bloqué dans les journaux IPFire, puis étudié une règle qui n'autorise que ce flux vers le serveur, au lieu d'ouvrir toute la DMZ.
+- Résultat : Projet mené jusqu'au bout, avec un véritable ESP32-S3 raccordé à l'infrastructure.
+- Outils : Cisco, VLAN, Proxmox, IPFire, Node-RED, MQTT, Linux
+
+### [Routage inter-VLAN sur équipements Cisco](https://enzocerejo.fr/projets/#inter-vlan)
+
+TP de BTS CIEL, 2026. Un réseau segmenté en deux VLAN sur un switch Cisco 2960 relié à un routeur 2901, configuré en ligne de commande.
+
+- Quatre postes sur les ports Fa0/1 à Fa0/4, répartis entre les VLAN 10 et 20
+- Trunk vers le routeur, sous-interfaces G0/0.10 et G0/0.20
+- Vérification avec show vlan brief, show interfaces trunk et show interfaces
+- Outils : Cisco 2960, Cisco 2901, VLAN, Trunk
+
+### [Homelab personnel sous Proxmox](https://enzocerejo.fr/projets/#homelab)
+
+Projet personnel, en préparation, 2026. Un mini PC à la maison pour reprendre les TP dans un environnement de test et héberger mes projets.
+
+- Machines Linux, Windows et Kali Linux pour reprendre les TP réseau
+- Approfondir DHCP, DNS, les pare-feu et la sécurisation d'un serveur
+- Héberger mes projets dans des conteneurs Docker, sans port exposé, derrière un tunnel Cloudflare
+- Outils : Proxmox, Linux, Kali, Docker
+
+### [Pare-feu IPFire : WAN, LAN et DMZ](https://enzocerejo.fr/projets/#ipfire)
+
+TP de bac pro CIEL, 2023 – 2026. Un pare-feu qui sépare trois zones : le WAN (RED), le réseau local (GREEN) et une DMZ (ORANGE).
+
+- Serveur FTP placé en DMZ, isolé du réseau local
+- Règles de filtrage des ports entre les zones
+- Outils : IPFire, DMZ, FTP
+
+### [Serveurs Windows et Linux : Active Directory et DHCP](https://enzocerejo.fr/projets/#active-directory-dhcp)
+
+TP de bac pro CIEL, 2023 – 2026. Des serveurs pour gérer un petit réseau d'entreprise : domaine, comptes et adresses IP automatiques.
+
+- Domaine Active Directory sous Windows Server, utilisateurs et GPO
+- Service DHCP sous Windows Server et sous Debian
+- Vérification de l'adressage reçu par les postes clients
+- Outils : Windows Server, Active Directory, DHCP, Debian
+
+### [Communication entre deux réseaux IP](https://enzocerejo.fr/projets/#deux-reseaux)
+
+TP de bac pro CIEL, 2023 – 2026. Faire communiquer deux réseaux à travers un routeur et trouver les erreurs de configuration.
+
+- Un routeur, deux switchs Cisco Catalyst 2960, des PC en 192.168.1.x et 192.168.2.x
+- Tests au ping et recherche de la cause des « Request timed out »
+- Outils : Routage, Adressage IP, Cisco 2960
+
+### [Préparation et automatisation de postes Windows](https://enzocerejo.fr/projets/#postes-svfi)
+
+Stage chez SVFI Informatique, Nov. 2024 – avr. 2025. Préparer des postes pour les clients, avec des installations de logiciels automatisées.
+
+- Installations automatisées avec PowerShell et Winget
+- Installation de Windows 10 par clé USB et configuration des postes
+- Suppression d'applications inutiles et configuration professionnelle
+- Outils : PowerShell, Winget, Windows 10
+
+### [Cyber, bot Discord](https://enzocerejo.fr/projets/#cyber)
+
+Projet personnel, en ligne, Depuis octobre 2026. Un bot Discord gratuit : modération, tickets, niveaux et sondages. J'ai mené le projet et mis en place l'infrastructure ; le code est écrit avec l'IA Claude.
+
+- Site : https://cyberbot.fr
+- Outils : Discord, Cloudflare, SQLite
+
+## Créer avec l'IA
+
+J'ai une idée, et elle prend vie.
+Ce que j'aime avec l'IA, c'est créer. Je pars d'une idée, je la décris en français, et elle devient une application que tout le monde peut ouvrir. Pour moi, c'est un outil magique.
+La magie ne fait pas tout. C'est moi qui choisis ce qui mérite d'exister, qui teste chaque version et qui décide quoi corriger.
+
+## Questions et réponses
+
+### Que recherche Enzo ?
+
+Une alternance en licence, licence professionnelle ou bachelor en cybersécurité et réseaux, à partir de septembre 2028, après son BTS CIEL.
+
+### A-t-il une expérience en entreprise ?
+
+Oui. Il est technicien informatique en alternance chez SOPARCO SAS jusqu'en août 2028. Avant cela, il a fait des stages chez SVFI Informatique, WI Informatique et Optymum Electronic.
+
+### Quels diplômes et certificats a-t-il ?
+
+Un bac professionnel CIEL, mention Bien, obtenu en 2026, et trois certificats Cisco Networking Academy. Le premier module du CCNA est en cours.
+
+### Quels projets a-t-il menés ?
+
+Deux projets créés avec l'IA sont en ligne : l'application FeelEat et le site Vitrine du Perche. Avec Sully26, un projet personnel, il documente étape par étape ses compétences techniques pendant deux ans. Au lycée, il a mené Mini Batak Pro, un réseau segmenté avec un pare-feu à quatre zones.
+
+### Écrit-il le code lui-même ?
+
+Pas celui de ses applications : il est écrit avec l'IA, et c'est dit sur chaque projet. Enzo définit le besoin, met en place l'infrastructure, teste et décide. Les configurations réseau, elles, sont faites en TP, en ligne de commande.
+
+## À propos
+
+Je m'appelle Enzo et j'habite à Sablons-sur-Huisne, dans le Perche. Je suis curieux, compréhensif et posé : je cherche à comprendre avant d'agir.
+Ce qui me passionne, ce sont les réseaux et la curiosité de comprendre les systèmes. Après mon BTS, je veux me spécialiser en cybersécurité, toujours en alternance : dans ce domaine, l'expérience en entreprise est essentielle.
+Piano : Cinq ans de pratique, d'abord en autodidacte, et une deuxième année à l'école de musique Lucien Blin de Nogent-le-Rotrou.
+Rugby : Sixième saison au RCPN, le club de Nogent-le-Rotrou, au poste de centre, surtout en U19 avec quelques matchs en senior.
+
+## Liens
+
+- [CV en PDF](https://enzocerejo.fr/CV_Enzo_Cerejo.pdf)
+- [Projets détaillés](https://enzocerejo.fr/projets/)
+- [Parcours détaillé](https://enzocerejo.fr/parcours/)
+- [Documentation du projet Cyber](https://enzocerejo.fr/cyberbot/)
+- [LinkedIn](https://www.linkedin.com/in/enzocerejo/)
+- [GitHub](https://github.com/enzocerejo)
+- [Formulaire de contact](https://enzocerejo.fr/#contact)

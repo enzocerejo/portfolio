@@ -1,0 +1,14 @@
+<svg viewBox="0 0 320 160" fill="none" font-family="Archivo, sans-serif" font-size="9">
+              <path d="M24 70 a14 14 0 0 1 8-26 a18 18 0 0 1 34-6 a14 14 0 0 1 20 14 a12 12 0 0 1-2 18z" fill="#ffffff" stroke="#b8323a"/><text x="56" y="62" fill="#0e1b33" text-anchor="middle">Internet</text>
+              <text x="56" y="88" fill="#b8323a" text-anchor="middle">RED · WAN</text>
+              <path d="M86 58h46" stroke="#b8323a" stroke-width="1.8"/>
+              <rect x="132" y="36" width="66" height="44" rx="6" fill="#ffffff" stroke="#8f5f00"/>
+              <path d="M140 46h50M140 58h50M140 70h50M152 36v10M178 36v10M165 46v12M152 58v12M178 58v12M165 70v10" stroke="#8f5f00" stroke-width="1" opacity=".8"/>
+              <text x="165" y="24" fill="#8f5f00" text-anchor="middle">IPFire</text>
+              <path d="M198 58h36" stroke="#17754a" stroke-width="1.8"/>
+              <rect x="234" y="46" width="64" height="24" rx="5" fill="#ffffff" stroke="#17754a"/><text x="266" y="62" fill="#0e1b33" text-anchor="middle">LAN</text>
+              <text x="266" y="88" fill="#17754a" text-anchor="middle">GREEN</text>
+              <path d="M165 80v34" stroke="#ab4d07" stroke-width="1.8"/>
+              <rect x="120" y="114" width="90" height="30" rx="5" fill="#ffffff" stroke="#ab4d07"/><text x="165" y="133" fill="#0e1b33" text-anchor="middle">Serveur FTP</text>
+              <text x="220" y="133" fill="#ab4d07">ORANGE · DMZ</text>
+            </svg>
