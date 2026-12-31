@@ -187,8 +187,7 @@ Projet personnel, en ligne, Depuis octobre 2026. Un bot Discord gratuit : modér
 ## Créer avec l'IA
 
 J'ai une idée, et elle prend vie.
-Ce que j'aime avec l'IA, c'est créer. Je pars d'une idée, je la décris en français, et elle devient une application que tout le monde peut ouvrir. Pour moi, c'est un outil magique.
-La magie ne fait pas tout. C'est moi qui choisis ce qui mérite d'exister, qui teste chaque version et qui décide quoi corriger.
+Ce que j'aime avec l'IA, c'est créer : je décris mon idée, et elle devient une application que tout le monde peut ouvrir. Un outil magique, mais c'est moi qui choisis, qui teste et qui décide quoi corriger.
 
 ## Questions et réponses
 

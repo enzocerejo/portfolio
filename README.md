@@ -67,11 +67,11 @@ Le même fait (une date, un diplôme, un projet) apparaît sur la page français
 
 ## Pourquoi l'accueil est court
 
-L'accueil montre d'abord ce que les recruteurs et les écoles regardent en premier : ce que je recherche, puis « L'essentiel » (projet, entreprise, savoir-être, diplômes, technique), puis les projets. L'ordre vient d'une recherche du 31/12/2026 (étude Apec sur l'alternance, critères Parcoursup, France Travail, référentiel du BTS CIEL). Tout le détail est dans `parcours/` et `projets/`. Avant d'ajouter un texte à l'accueil, vérifier qu'il ne va pas plutôt dans ces pages.
+L'accueil montre d'abord ce que les recruteurs et les écoles regardent en premier : ce que je recherche, puis « L'essentiel » (projet, diplômes, technique, savoir-être), puis l'expérience, puis les projets. L'ordre vient d'une recherche du 31/12/2026 (étude Apec sur l'alternance, critères Parcoursup, France Travail, référentiel du BTS CIEL). Tout le détail est dans `parcours/` et `projets/`. Avant d'ajouter un texte à l'accueil, vérifier qu'il ne va pas plutôt dans ces pages.
 
 ## Les animations de l'accueil
 
-Le portrait est fait de milliers de points dessinés par `assets/scripts/scene.js`, sans bibliothèque extérieure. En descendant dans la page, les points changent de forme : une forme par projet, choisie dans `VITRINES` (`outils/contenu.py`) et dessinée dans `scene.js`. Un nouveau projet mis en avant a besoin de sa forme dans les deux fichiers. Un bouton met tout en pause, et la page reste complète sans animation : c'est ce texte que lisent les IA.
+Le portrait est fait de milliers de points dessinés par `assets/scripts/scene.js`, sans bibliothèque extérieure. En descendant dans la page, les points changent de forme : une forme par projet, choisie dans `VITRINES` (`outils/contenu.py`), et un ordinateur pour l'expérience. Elles sont dessinées dans `scene.js`. Un nouveau projet mis en avant a besoin de sa forme dans les deux fichiers. Un bouton met tout en pause, et la page reste complète sans animation : c'est ce texte que lisent les IA.
 
 ## Règles pour la suite
 

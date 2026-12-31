@@ -99,6 +99,18 @@
       return composer([...u, [16, boite(0, 0, 0, 1.72, 2.3, 1.02, 0, 1)]]);
     },
 
+    // Expérience : un poste de travail, des lignes de commande à l'écran
+    poste: () => {
+      const lignes = [[-0.72, 0.62], [-0.72, 0.95], [-0.72, 0.42], [-0.58, 0.88], [-0.58, 0.5]];
+      return composer([
+        [30, boite(0, 0.28, 0, 2, 1.25, 0.12, 0, 0.72)], [9, boite(0, 0.28, 0.07, 1.8, 1.05, 0.01, 0, 1)],
+        ...lignes.map(([x, l], k) => [5, trait([x, 0.66 - k * 0.17, 0.09], [x + l, 0.66 - k * 0.17, 0.09], k % 2 ? 2 : 0, 0.045)]),
+        [3, boite(0.05, -0.02, 0.09, 0.09, 0.1, 0.02, 1, 0.3)],
+        [5, boite(0, -0.48, -0.02, 0.2, 0.3, 0.08)], [6, boite(0, -0.66, 0.02, 0.75, 0.05, 0.4, 0, 0.6)],
+        [14, boite(0, -0.86, 0.62, 1.5, 0.05, 0.42, 0, 0.55)], [6, trait([-0.68, -0.83, 0.56], [0.68, -0.83, 0.56], 2, 0.05)], [6, trait([-0.68, -0.83, 0.7], [0.68, -0.83, 0.7], 2, 0.05)],
+      ]);
+    },
+
     // Autres travaux : un réseau de nœuds, parcouru d'impulsions
     reseau: () => {
       const n = [];
@@ -237,7 +249,7 @@ void main(){vec2 d=abs(gl_PointCoord-.5);float x=smoothstep(.5,.34,max(d.x,d.y)*
       inclin.x += ((souris.x < 2 ? souris.x : 0) - inclin.x) * 0.05;
       inclin.y += ((souris.y < 2 ? souris.y : 0) - inclin.y) * 0.05;
       const ox = tourne(i) * (1 - k) + tourne(i + 1) * k;
-      const taille = etroit.matches ? Math.min(L * 0.36, H * 0.215) * (1 - port * 0.17) : Math.min(L * 0.175, H * 0.31) * (1 + port * 0.25);
+      const taille = etroit.matches ? Math.min(L * 0.33, H * 0.128) * (1 - port) + Math.min(L * 0.3, H * 0.178) * port : Math.min(L * 0.175, H * 0.31) * (1 + port * 0.25);
       gl.uniform1f(U.m, m);
       gl.uniform1f(U.t, temps);
       gl.uniform1f(U.vif, pause ? 0 : 1);
@@ -245,7 +257,7 @@ void main(){vec2 d=abs(gl_PointCoord-.5);float x=smoothstep(.5,.34,max(d.x,d.y)*
       gl.uniform1f(U.entree, 1 - Math.pow(1 - entree, 3));
       gl.uniform1f(U.echelle, taille * 2 / H);
       gl.uniform2f(U.ecran, L / H, 1);
-      gl.uniform2f(U.dec, dec, etroit.matches ? 0.36 + port * (y / H * 2 + 0.265) : port * 0.02 - 0.03);
+      gl.uniform2f(U.dec, dec, etroit.matches ? 0.49 + port * (y / H * 2 + 0.135) : port * 0.02 - 0.03);
       gl.uniform2f(U.souris, souris.x, souris.y);
       gl.uniform2f(U.rot, ox + Math.sin(temps * 0.55) * (0.34 - port * 0.16) + inclin.x * 0.28, 0.2 * (1 - port) - inclin.y * 0.16);
       relier(A[0], T[i]); relier(A[1], T[i + 1]);
